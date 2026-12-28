@@ -1,5 +1,7 @@
 # AsarNexus-Revived
 
+简体中文 | [English](README.en.md)
+
 在 Windows UWP版 **Halo 5: Forge** 上运行 Halo 5: Guardians 战役的单人与 2–4 人合作平台。启动器负责：
 
 - 资源转换；
