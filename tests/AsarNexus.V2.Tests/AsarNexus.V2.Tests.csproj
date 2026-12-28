@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>AsarNexus.V2.Tests</AssemblyName>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AsarNexus.Contracts\AsarNexus.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\AsarNexus.Converter\AsarNexus.Converter.csproj" />
+    <ProjectReference Include="..\..\src\AsarNexus.DsCache\AsarNexus.DsCache.csproj" />
+    <ProjectReference Include="..\..\src\AsarNexus.Probe.Core\AsarNexus.Probe.Core.csproj" />
+    <ProjectReference Include="..\..\src\AsarNexus.Launcher\AsarNexus.Launcher.csproj" />
+  </ItemGroup>
+
+</Project>

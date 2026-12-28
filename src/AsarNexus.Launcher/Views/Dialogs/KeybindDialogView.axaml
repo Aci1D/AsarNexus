@@ -1,0 +1,61 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:loc="using:AsarNexus.Launcher.Localization"
+             xmlns:material="using:CCSWE.Avalonia.Material"
+             x:Class="AsarNexus.Launcher.Views.Dialogs.KeybindDialogView"
+             x:DataType="vm:KeybindDialogViewModel">
+  <StackPanel Spacing="12">
+    <TextBlock Classes="Note" IsVisible="{Binding IsForgeRunning}"
+               Text="{Binding [Launch.Keybind.Running], Source={x:Static loc:Loc.Instance}}" />
+
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <TextBlock Grid.Column="0" Classes="TitleSmall" FontWeight="Normal"
+                 Text="{Binding [Launch.Keybind.SquadCommand], Source={x:Static loc:Loc.Instance}}"
+                 VerticalAlignment="Center" />
+      <Button Grid.Column="1"
+              Classes.Filled="{Binding IsCapturingSquadCommand}"
+              Classes.FilledTonal="{Binding !IsCapturingSquadCommand}"
+              MinWidth="104" HorizontalContentAlignment="Center"
+              Command="{Binding BeginCaptureCommand}"
+              CommandParameter="{x:Static vm:KeybindCaptureTarget.SquadCommand}"
+              IsEnabled="{Binding CanEdit}">
+        <TextBlock Classes="Mono" FontWeight="Medium" Text="{Binding SquadCommandDisplay}" />
+      </Button>
+    </Grid>
+
+    <Border Classes="M3Divider" />
+
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <TextBlock Grid.Column="0" Classes="TitleSmall" FontWeight="Normal"
+                 Text="{Binding [Launch.Keybind.SpartanScan], Source={x:Static loc:Loc.Instance}}"
+                 VerticalAlignment="Center" />
+      <Button Grid.Column="1"
+              Classes.Filled="{Binding IsCapturingSpartanScan}"
+              Classes.FilledTonal="{Binding !IsCapturingSpartanScan}"
+              MinWidth="104" HorizontalContentAlignment="Center"
+              Command="{Binding BeginCaptureCommand}"
+              CommandParameter="{x:Static vm:KeybindCaptureTarget.SpartanScan}"
+              IsEnabled="{Binding CanEdit}">
+        <TextBlock Classes="Mono" FontWeight="Medium" Text="{Binding SpartanScanDisplay}" />
+      </Button>
+    </Grid>
+
+    <TextBlock Classes="Note" IsVisible="{Binding HasError}"
+               Foreground="{DynamicResource Error}" Text="{Binding ErrorMessage}" />
+
+    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+      <Button Classes="Text"
+              MinHeight="32"
+              Padding="8,0"
+              Command="{Binding RestoreDefaultsCommand}"
+              IsEnabled="{Binding CanEdit}"
+              Content="{Binding [Launch.Keybind.RestoreDefaults], Source={x:Static loc:Loc.Instance}}" />
+
+      <material:CircularProgressIndicator IsIndeterminate="True"
+                                          Width="18" Height="18"
+                                          IsVisible="{Binding IsBusy}"
+                                          VerticalAlignment="Center" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

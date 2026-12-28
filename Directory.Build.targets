@@ -1,0 +1,9 @@
+<Project>
+  <!--
+    SDK 10.0.404 bundles Microsoft.DotNet.ILCompiler 10.0.15 (>= 10.0.14), which
+    clears GHSA-p3jp-9v83-76w9. No ILCompiler override is added here: when the SDK
+    already resolves the secure pack, a floating package pin would only add drift.
+    NuGet auditing stays at its default-on setting; no NU190x or IL warning code
+    is suppressed anywhere in V2.
+  -->
+</Project>

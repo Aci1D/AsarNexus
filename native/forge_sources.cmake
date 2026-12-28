@@ -1,0 +1,82 @@
+add_library(ForgeHandoffThunks OBJECT forge_probe/coop/CoopHandoffObserver.asm)
+
+native_product(ForgeProbe DLL ForgeProbe injector
+    $<TARGET_OBJECTS:ForgeHandoffThunks>
+    diagnostics/FreeTypeRasterGuard.cpp
+    forge_probe/ProbePipeSession.cpp
+    forge_probe/ForgeProbe.cpp
+    forge_probe/ProbePipeWorker.cpp
+    forge_probe/campaign/AiDialogueSwitch.cpp
+    forge_probe/campaign/CampaignAutoAdvance.cpp
+    forge_probe/campaign/CampaignBootstrap.cpp
+    forge_probe/campaign/CampaignBridge.cpp
+    forge_probe/campaign/CampaignBridgeMedia.cpp
+    forge_probe/campaign/CampaignBridgeRelays.cpp
+    forge_probe/campaign/CampaignBridgeTelemetry.cpp
+    forge_probe/campaign/CampaignCharacterSelection.cpp
+    forge_probe/campaign/CampaignCompletionObserver.cpp
+    forge_probe/campaign/CampaignDialogueBanks.cpp
+    forge_probe/campaign/CampaignDownedInput.cpp
+    forge_probe/campaign/CampaignLocalEntryRouter.cpp
+    forge_probe/campaign/CampaignLocalReport.cpp
+    forge_probe/campaign/CampaignMenuGraphPatcher.cpp
+    forge_probe/campaign/CampaignMenuModules.cpp
+    forge_probe/campaign/CampaignMovies.cpp
+    forge_probe/campaign/CampaignPatchTransaction.cpp
+    forge_probe/campaign/CampaignPregame.cpp
+    forge_probe/campaign/CampaignRegistryImporter.cpp
+    forge_probe/campaign/CampaignScanInput.cpp
+    forge_probe/campaign/CampaignSpartanChoice.cpp
+    forge_probe/campaign/Generation/CampaignRegistry.cpp
+    forge_probe/campaign/InflateAccel.cpp
+    forge_probe/coop/CoopBridge.cpp
+    forge_probe/coop/CoopGameConnectionHolders.cpp
+    forge_probe/coop/CoopGameSessionGrant.cpp
+    forge_probe/coop/CoopHandoffObserver.cpp
+    forge_probe/coop/CoopJoinHandleGrant.cpp
+    forge_probe/coop/CoopLanJoin.cpp
+    forge_probe/coop/CoopLobbyEndpoint.cpp
+    forge_probe/coop/CoopLobbyGrant.cpp
+    forge_probe/coop/CoopLobbyHooks.cpp
+    forge_probe/coop/CoopLobbyOutbound.cpp
+    forge_probe/coop/CoopLobbyOutboundWire.cpp
+    forge_probe/coop/CoopLobbyOutboundForward.asm
+    forge_probe/coop/CoopLobbyRequestMailbox.cpp
+    forge_probe/coop/CoopLocalGameTransport.cpp
+    forge_probe/coop/CoopLocalLobbySend.cpp
+    forge_probe/coop/CoopLocalLobbyTransport.cpp
+    forge_probe/coop/CoopLocalPushMessage.cpp
+    forge_probe/coop/CoopLocalResponse.cpp
+    forge_probe/coop/CoopLocalSubscription.cpp
+    forge_probe/coop/CoopNativeTaskOptions.cpp
+    forge_probe/coop/CoopSessionDocumentBoundary.cpp
+    forge_probe/coop/CoopUpdateService.cpp
+    forge_probe/graphics/AsyncTextureUpload.cpp
+    forge_probe/graphics/CampaignDisplay.cpp
+    forge_probe/graphics/CinematicLetterbox.cpp
+    forge_probe/graphics/DisplayContext.asm
+    forge_probe/graphics/FacialDeformation.cpp
+    forge_probe/graphics/GpuDeferredRelease.cpp
+    forge_probe/graphics/GpuFailureGuards.cpp
+    forge_probe/graphics/GraphicsSettingsDispatch.cpp
+    forge_probe/graphics/MaterialPinStreaming.cpp
+    forge_probe/graphics/PerfOverlay.cpp
+    forge_probe/graphics/PipelineLibrary.cpp
+    forge_probe/graphics/RenderLifecycle.cpp
+    forge_probe/graphics/SurfaceResumeGuard.cpp
+    forge_probe/graphics/UiFontGuard.cpp
+    forge_probe/simulation/CoopNetworkModuleBinding.cpp
+    forge_probe/simulation/CoopSimulationCompat.cpp
+    forge_probe/simulation/FlockGuard.cpp
+    forge_probe/simulation/ScriptedSoundGuard.cpp
+    forge_probe/simulation/ShieldVitalityGuard.cpp
+    forge_probe/simulation/SoundTagGuard.cpp
+    forge_probe/storage/StorageReadinessProbe.cpp
+    forge_probe/storage/TmsClientBridge.cpp
+    forge_probe/storage/TmsClientHooks.cpp
+    forge_probe/storage/TmsLocalStore.cpp
+)
+target_include_directories(ForgeProbe PRIVATE forge_probe forge_probe/campaign
+    forge_probe/campaign/Generation forge_probe/coop forge_probe/graphics
+    forge_probe/simulation forge_probe/storage diagnostics)
+target_link_libraries(ForgeProbe PRIVATE NativePatchSet miniz windowsapp bcrypt shell32 ole32 dxgi)

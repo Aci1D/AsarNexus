@@ -1,0 +1,118 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
+        xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+        xmlns:views="using:AsarNexus.Launcher.Views"
+        xmlns:dialogs="using:AsarNexus.Launcher.Views.Dialogs"
+        xmlns:shell="using:AsarNexus.Launcher.Shell"
+        xmlns:loc="using:AsarNexus.Launcher.Localization"
+        xmlns:motion="using:AsarNexus.Launcher.Motion"
+        xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+        x:Name="ShellWindow"
+        x:Class="AsarNexus.Launcher.MainWindow"
+        x:DataType="vm:ShellViewModel"
+        Title="{Binding [App.Name], Source={x:Static loc:Loc.Instance}}"
+        Width="1080" Height="720" MinWidth="720" MinHeight="540"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="44"
+        TransparencyLevelHint="None"
+        TextOptions.TextRenderingMode="Antialias"
+        Background="{DynamicResource Surface}">
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:LaunchViewModel"><views:LaunchView /></DataTemplate>
+    <DataTemplate DataType="vm:ResourcesViewModel"><views:ResourcesView /></DataTemplate>
+    <DataTemplate DataType="vm:CoopViewModel"><views:CoopView /></DataTemplate>
+    <DataTemplate DataType="vm:DiagnosticsViewModel"><views:DiagnosticsView /></DataTemplate>
+    <DataTemplate DataType="vm:AboutViewModel"><views:AboutView /></DataTemplate>
+    <DataTemplate DataType="vm:SpartanDialogViewModel"><dialogs:SpartanDialogView /></DataTemplate>
+    <DataTemplate DataType="vm:KeybindDialogViewModel"><dialogs:KeybindDialogView /></DataTemplate>
+    <DataTemplate DataType="vm:WgsSavesDialogViewModel"><dialogs:WgsSavesDialogView /></DataTemplate>
+    <DataTemplate DataType="vm:DiaryDialogViewModel" x:DataType="vm:DiaryDialogViewModel">
+      <StackPanel Spacing="24" Margin="0,0,8,0">
+        <TextBlock Text="{Binding Body}" TextWrapping="Wrap"
+                   FontFamily="{StaticResource App.Font.Plain}"
+                   FontSize="15" LineHeight="23"
+                   Foreground="{DynamicResource OnSurface}" />
+        <TextBlock Text="{Binding Signature}" TextAlignment="Right"
+                   FontSize="14" LineHeight="22"
+                   Foreground="{DynamicResource OnSurfaceVariant}" />
+      </StackPanel>
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid ColumnDefinitions="Auto,*"
+        RowDefinitions="44,*"
+        Margin="{Binding #ShellWindow.OffScreenMargin}">
+    <!-- Left NavigationRail (168px) -->
+    <shell:NavigationRail Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" />
+
+    <!-- Frameless Top TitleBar (44px): draggable strip + 3 quiet toggles -->
+    <Border Grid.Column="1"
+            Grid.Row="0"
+            ZIndex="1"
+            Background="{DynamicResource Surface}"
+            chrome:WindowDecorationProperties.ElementRole="TitleBar"
+            PointerPressed="OnTitleBarPointerPressed"
+            DoubleTapped="OnTitleBarDoubleTapped">
+      <StackPanel x:Name="TitleBarChips"
+                  Orientation="Horizontal"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Center"
+                  Spacing="4"
+                  Margin="0,0,148,0"
+                  chrome:WindowDecorationProperties.ElementRole="User">
+        <Button Classes="TitleBarChip"
+                Command="{Binding ToggleLanguageCommand}"
+                ToolTip.Tip="{Binding [Shell.Lang.Tooltip], Source={x:Static loc:Loc.Instance}}">
+          <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <materialIcons:MaterialIcon Kind="Translate" Width="15" Height="15" />
+            <TextBlock Text="{Binding LanguageButtonLabel}" FontSize="12" FontWeight="Medium" />
+          </StackPanel>
+        </Button>
+
+        <Button Classes="TitleBarChip"
+                Classes.active="{Binding FollowSystemAccent}"
+                Command="{Binding ToggleFollowSystemAccentCommand}"
+                ToolTip.Tip="{Binding AccentToggleTooltip}">
+          <materialIcons:MaterialIcon Kind="{Binding AccentToggleIcon}" Width="16" Height="16" />
+        </Button>
+
+        <Button Classes="TitleBarChip"
+                Command="{Binding CycleThemeModeCommand}"
+                ToolTip.Tip="{Binding ThemeModeTooltip}">
+          <materialIcons:MaterialIcon Kind="{Binding ThemeModeIcon}" Width="16" Height="16" />
+        </Button>
+      </StackPanel>
+    </Border>
+
+    <!-- Primary Page Host (M3 Standard Shared Axis Y) -->
+    <TransitioningContentControl Grid.Column="1"
+                                 Grid.Row="1"
+                                 ClipToBounds="True"
+                                 Content="{Binding PageContent}"
+                                 IsTransitionReversed="{Binding IsTransitionReversed}">
+      <TransitioningContentControl.PageTransition>
+        <motion:M3SharedAxisTransition SlideDistance="16" />
+      </TransitioningContentControl.PageTransition>
+    </TransitioningContentControl>
+
+    <!-- Bottom-Right Floating Action Stack & Progress Capsule -->
+    <shell:FunctionAreaOverlay Grid.Column="1"
+                               Grid.Row="1"
+                               DataContext="{Binding FunctionArea}" />
+
+    <!-- Bottom Snackbar Host -->
+    <shell:SnackbarHost Grid.Column="1"
+                        Grid.Row="1"
+                        DataContext="{Binding Snackbar}" />
+
+    <!-- Full-Window Modal Dialog Host -->
+    <shell:DialogOverlayHost Grid.Column="0"
+                             Grid.ColumnSpan="2"
+                             Grid.Row="0"
+                             Grid.RowSpan="2"
+                             ZIndex="20"
+                             DataContext="{Binding DialogHost}" />
+  </Grid>
+</Window>

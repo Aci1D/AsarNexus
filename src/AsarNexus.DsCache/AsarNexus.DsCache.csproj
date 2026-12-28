@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>0.3.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AsarNexus.Contracts\AsarNexus.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Profiles/campaign-v23.json" />
+    <EmbeddedResource Include="Profiles/campaign-small-assets.zip" />
+    <EmbeddedResource Include="Profiles/official-ds-base-97230.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AsarNexus.V2.Tests" />
+  </ItemGroup>
+
+</Project>

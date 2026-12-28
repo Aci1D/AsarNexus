@@ -1,0 +1,116 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:material="using:CCSWE.Avalonia.Material"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="AsarNexus.Launcher.Shell.DialogOverlayHost"
+             x:DataType="vm:DialogHostViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border#PART_DialogSurface">
+      <Setter Property="MaxWidth" Value="480" />
+      <Setter Property="MaxHeight" Value="500" />
+      <Setter Property="Padding" Value="24,20" />
+    </Style>
+    <Style Selector="Border#PART_DialogSurface.diary">
+      <Setter Property="MaxWidth" Value="800" />
+      <Setter Property="MaxHeight" Value="660" />
+      <Setter Property="Padding" Value="32,24" />
+    </Style>
+  </UserControl.Styles>
+  <Panel x:Name="PART_Root" IsVisible="False">
+    <Border x:Name="PART_Scrim"
+            Background="{DynamicResource Scrim32}"
+            PointerPressed="OnScrimPointerPressed" />
+
+    <Border x:Name="PART_DialogSurface"
+            Focusable="True"
+            MinWidth="340"
+            Classes.diary="{Binding IsDiary}"
+            Margin="20"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Background="{DynamicResource SurfaceContainerHigh}"
+            BorderBrush="{DynamicResource OutlineVariant}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource App.Shape.ExtraLarge}">
+      <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="14">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+          <TextBlock Classes="HeadlineSmall"
+                     FontSize="20"
+                     LineHeight="26"
+                     Text="{Binding Title}"
+                     VerticalAlignment="Center"
+                     TextWrapping="Wrap" />
+          <Button Grid.Column="1" Classes="Icon"
+                  Width="32" Height="32"
+                  IsVisible="{Binding IsDiary}"
+                  Command="{Binding ChooseCancelCommand}"
+                  AutomationProperties.Name="Close">
+            <materialIcons:MaterialIcon Kind="Close" Width="18" Height="18" />
+          </Button>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Spacing="10" IsVisible="{Binding HasMessage}">
+          <TextBlock Classes="Supporting"
+                     Text="{Binding Message}"
+                     TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding IsProgressOnly}">
+            <material:CircularProgressIndicator IsIndeterminate="True" Width="24" Height="24" />
+          </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2"
+                      IsVisible="{Binding HasContentViewModel}"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+          <ContentControl Content="{Binding ContentViewModel}" />
+        </ScrollViewer>
+
+        <Panel Grid.Row="3">
+          <!-- 3-Way Window Close Vertical Action Stack -->
+          <StackPanel Spacing="8" IsVisible="{Binding IsCloseThreeWay}">
+            <Button Classes="Destructive"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Content="{Binding PrimaryLabel}"
+                    Command="{Binding ChoosePrimaryCommand}"
+                    IsVisible="{Binding HasPrimaryButton}" />
+            <Button Classes="FilledTonal"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Content="{Binding SecondaryLabel}"
+                    Command="{Binding ChooseSecondaryCommand}"
+                    IsVisible="{Binding HasSecondaryButton}" />
+            <Button Classes="Text"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Content="{Binding CancelLabel}"
+                    Command="{Binding ChooseCancelCommand}"
+                    IsVisible="{Binding HasCancelButton}" />
+          </StackPanel>
+
+          <!-- Standard Horizontal Action Row -->
+          <StackPanel Orientation="Horizontal"
+                      Spacing="8"
+                      HorizontalAlignment="Right"
+                      IsVisible="{Binding ShowStandardActionRow}">
+            <Button Classes="Text"
+                    Content="{Binding CancelLabel}"
+                    Command="{Binding ChooseCancelCommand}"
+                    IsVisible="{Binding HasCancelButton}" />
+            <Button Classes="Outlined"
+                    Content="{Binding SecondaryLabel}"
+                    Command="{Binding ChooseSecondaryCommand}"
+                    IsVisible="{Binding HasSecondaryButton}" />
+            <Button Classes="Filled"
+                    Classes.Destructive="{Binding IsPrimaryDestructive}"
+                    Content="{Binding PrimaryLabel}"
+                    Command="{Binding ChoosePrimaryCommand}"
+                    IsVisible="{Binding HasPrimaryButton}"
+                    IsEnabled="{Binding CanChoosePrimary}" />
+          </StackPanel>
+        </Panel>
+      </Grid>
+    </Border>
+  </Panel>
+</UserControl>

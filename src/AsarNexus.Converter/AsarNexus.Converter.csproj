@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AsarNexus.Contracts\AsarNexus.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AsarNexus.V2.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/audio-source-gaps.json.gz" LogicalName="AsarNexus.Converter.Resources.audio-source-gaps.json.gz" WithCulture="false" />
+    <EmbeddedResource Include="Resources/layout-profiles.json.gz" LogicalName="AsarNexus.Converter.Resources.layout-profiles.json.gz" WithCulture="false" />
+    <EmbeddedResource Include="Resources/Bundles.json.gz" LogicalName="AsarNexus.Converter.Resources.Bundles.json.gz" WithCulture="false" />
+    <EmbeddedResource Include="Resources/display-ui-recipe.json.gz" LogicalName="AsarNexus.Converter.Resources.display-ui-recipe.json.gz" WithCulture="false" />
+    <EmbeddedResource Include="Resources/material-layouts.json" LogicalName="AsarNexus.MaterialLayouts" WithCulture="false" />
+    <EmbeddedResource Include="Resources/audio-banks.json.gz" LogicalName="AsarNexus.AudioBanks" WithCulture="false" />
+    <EmbeddedResource Include="Resources/texture-addresses.bin.gz" LogicalName="AsarNexus.TextureAddresses" WithCulture="false" />
+    <EmbeddedResource Include="Resources/scorch-gradient.module.gz" LogicalName="AsarNexus.ScorchGradient" WithCulture="false" />
+  </ItemGroup>
+
+</Project>

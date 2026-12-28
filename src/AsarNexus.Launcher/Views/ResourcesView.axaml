@@ -1,0 +1,279 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:loc="using:AsarNexus.Launcher.Localization"
+             xmlns:coop="using:AsarNexus.Contracts.Coop"
+             xmlns:motion="using:AsarNexus.Launcher.Motion"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="AsarNexus.Launcher.Views.ResourcesView"
+             x:DataType="vm:ResourcesViewModel">
+  <motion:SmoothScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <Grid Margin="24,12,24,280">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MaxWidth="{StaticResource App.ContentMaxWidth}" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <StackPanel Grid.Column="0" Spacing="14" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+        <TextBlock Classes="HeadlineSmall" Text="{Binding [Converter.Title], Source={x:Static loc:Loc.Instance}}" />
+
+        <!-- Card 1: Campaign resources -->
+        <Border Classes="M3Card">
+          <StackPanel Spacing="12" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+            <TextBlock Classes="TitleMedium" Text="{Binding [Resources.Campaign.Title], Source={x:Static loc:Loc.Instance}}" />
+
+            <!-- Halo 5 Source -->
+            <StackPanel Spacing="4">
+              <TextBlock Classes="Note" Text="{Binding [Converter.Paths.X1Source], Source={x:Static loc:Loc.Instance}}" />
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                <TextBox Grid.Column="0" Text="{Binding X1SourcePath, Mode=TwoWay}"
+                         ToolTip.Tip="{Binding X1SourcePath}"
+                         PlaceholderText="{Binding [Converter.Paths.Placeholder], Source={x:Static loc:Loc.Instance}}"
+                         IsEnabled="{Binding IsIdle}" />
+                <Button Grid.Column="1" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding ClearX1SourceCommand}" IsEnabled="{Binding IsIdle}"
+                        ToolTip.Tip="{Binding [Converter.Paths.Clear], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+                </Button>
+                <Button Grid.Column="2" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding BrowseX1SourceCommand}" IsEnabled="{Binding IsIdle}"
+                        ToolTip.Tip="{Binding [Converter.Paths.Browse], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="FolderOpenOutline" Width="18" Height="18" />
+                </Button>
+              </Grid>
+              <TextBlock Classes="Note" Margin="4,0,0,0" Text="{Binding X1PathNote}" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!-- Campaign Output -->
+            <StackPanel Spacing="4">
+              <TextBlock Classes="Note" Text="{Binding [Converter.Paths.PcOutput], Source={x:Static loc:Loc.Instance}}" />
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                <TextBox Grid.Column="0" Text="{Binding PcCacheOutputPath, Mode=TwoWay}"
+                         ToolTip.Tip="{Binding PcCacheOutputPath}"
+                         PlaceholderText="{Binding [Converter.Paths.Placeholder], Source={x:Static loc:Loc.Instance}}"
+                         IsEnabled="{Binding IsIdle}" />
+                <Button Grid.Column="1" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding ClearPcOutputCommand}" IsEnabled="{Binding IsIdle}"
+                        ToolTip.Tip="{Binding [Converter.Paths.Clear], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+                </Button>
+                <Button Grid.Column="2" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding BrowsePcOutputCommand}" IsEnabled="{Binding IsIdle}"
+                        ToolTip.Tip="{Binding [Converter.Paths.Browse], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="FolderOpenOutline" Width="18" Height="18" />
+                </Button>
+              </Grid>
+              <TextBlock Classes="Note" Margin="4,0,0,0" Text="{Binding PcPathNote}" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Border Classes="M3Divider" />
+
+            <Grid ColumnDefinitions="28,*" ColumnSpacing="10">
+              <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding SourceStatusIcon}" Width="20" Height="20"
+                                          VerticalAlignment="Top" Margin="0,2,0,0"
+                                          Foreground="{DynamicResource OnSurfaceVariant}" />
+              <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock Classes="TitleSmall"
+                           Text="{Binding [Converter.Status.SourceLabel], Source={x:Static loc:Loc.Instance}}" />
+                <TextBlock Classes="Supporting" Text="{Binding SourceAvailability}" ToolTip.Tip="{Binding SourceStatusDetail}" />
+              </StackPanel>
+            </Grid>
+
+            <Border Classes="M3Divider" />
+
+            <Grid ColumnDefinitions="28,*" ColumnSpacing="10">
+              <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding PcStatusIcon}" Width="20" Height="20"
+                                          VerticalAlignment="Top" Margin="0,2,0,0"
+                                          Foreground="{DynamicResource OnSurfaceVariant}" />
+              <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock Classes="TitleSmall"
+                           Text="{Binding [Converter.Status.PcLabel], Source={x:Static loc:Loc.Instance}}" />
+                <TextBlock Classes="Supporting" Text="{Binding PcAvailability}" ToolTip.Tip="{Binding PcSnapshotSummary}" />
+              </StackPanel>
+            </Grid>
+
+          </StackPanel>
+        </Border>
+
+        <!-- Card 2: Co-op server resources and runtime -->
+        <Border Classes="M3Card">
+          <StackPanel Spacing="12" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+            <TextBlock Classes="TitleMedium" Text="{Binding [Resources.Server.Title], Source={x:Static loc:Loc.Instance}}" />
+
+            <StackPanel Spacing="4">
+              <TextBlock Classes="Note" Text="{Binding [Coop.Server.UnpackedRoot], Source={x:Static loc:Loc.Instance}}" />
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                <TextBox Grid.Column="0" Text="{Binding Server.OverlayUnpackedProgramRoot, Mode=TwoWay}"
+                         ToolTip.Tip="{Binding Server.OverlayUnpackedProgramRoot}"
+                         PlaceholderText="{Binding [Coop.Server.UnpackedRootPlaceholder], Source={x:Static loc:Loc.Instance}}"
+                         IsEnabled="{Binding Server.IsEditable}" />
+                <Button Grid.Column="1" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding Server.ClearOverlayUnpackedProgramRootCommand}" IsEnabled="{Binding Server.IsEditable}"
+                        ToolTip.Tip="{Binding [Coop.Server.Clear], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+                </Button>
+                <Button Grid.Column="2" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding Server.BrowseOverlayUnpackedProgramRootCommand}" IsEnabled="{Binding Server.IsEditable}"
+                        ToolTip.Tip="{Binding [Coop.Server.Browse], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="FolderOpenOutline" Width="18" Height="18" />
+                </Button>
+              </Grid>
+              <TextBlock Classes="Note" Margin="4,0,0,0" TextWrapping="Wrap"
+                         Text="{Binding [Coop.Server.UnpackedRootHint], Source={x:Static loc:Loc.Instance}}" />
+            </StackPanel>
+
+            <!-- Server Output -->
+            <StackPanel Spacing="4">
+              <TextBlock Classes="Note" Text="{Binding [Resources.Server.GenerationRoot], Source={x:Static loc:Loc.Instance}}" />
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                <TextBox Grid.Column="0" Text="{Binding DsOutputPath, Mode=TwoWay}"
+                         ToolTip.Tip="{Binding DsOutputPath}"
+                         PlaceholderText="{Binding [Converter.Paths.Placeholder], Source={x:Static loc:Loc.Instance}}"
+                         IsEnabled="{Binding IsIdle}" />
+                <Button Grid.Column="1" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding ClearDsOutputCommand}" IsEnabled="{Binding IsIdle}"
+                        ToolTip.Tip="{Binding [Converter.Paths.Clear], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+                </Button>
+                <Button Grid.Column="2" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding BrowseDsOutputCommand}" IsEnabled="{Binding IsIdle}"
+                        ToolTip.Tip="{Binding [Converter.Paths.Browse], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="FolderOpenOutline" Width="18" Height="18" />
+                </Button>
+              </Grid>
+              <TextBlock Classes="Note" Margin="4,0,0,0" Text="{Binding DsPathNote}" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!-- Server Build Mode -->
+            <StackPanel Spacing="6" Margin="0,4,0,0">
+              <TextBlock Classes="Note" Text="{Binding [Converter.Mode.Title], Source={x:Static loc:Loc.Instance}}" />
+              <Grid ColumnDefinitions="*,*">
+                <Button Grid.Column="0" Classes="M3Segment" Classes.active="{Binding IsOverlayMode}"
+                        CornerRadius="18,0,0,18" Command="{Binding SelectOverlayModeCommand}" IsEnabled="{Binding IsIdle}">
+                  <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"
+                             Text="{Binding [Converter.Mode.Overlay], Source={x:Static loc:Loc.Instance}}" />
+                </Button>
+                <Button Grid.Column="1" Classes="M3Segment" Classes.active="{Binding IsStandaloneMode}"
+                        CornerRadius="0,18,18,0" Margin="-1,0,0,0" Command="{Binding SelectStandaloneModeCommand}" IsEnabled="{Binding IsIdle}">
+                  <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"
+                             Text="{Binding [Converter.Mode.Standalone], Source={x:Static loc:Loc.Instance}}" />
+                </Button>
+              </Grid>
+              <StackPanel Spacing="4" IsVisible="{Binding IsStandaloneMode}">
+                <CheckBox IsEnabled="{Binding IsIdle}" IsChecked="{Binding IncludeDedicatedServer, Mode=TwoWay}"
+                          Content="{Binding [Converter.Mode.IncludeDedicatedServer], Source={x:Static loc:Loc.Instance}}" />
+                <TextBlock Classes="Note" Text="{Binding DsEstimatedSize}" TextWrapping="Wrap" />
+              </StackPanel>
+            </StackPanel>
+
+          </StackPanel>
+        </Border>
+
+        <!-- Card 3: Server configuration -->
+        <Border Classes="M3Card" IsVisible="{Binding Server, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <StackPanel Spacing="12" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+            <Grid ColumnDefinitions="28,*" ColumnSpacing="10">
+              <materialIcons:MaterialIcon Kind="Dns" Width="20" Height="20" VerticalAlignment="Center"
+                                          Foreground="{DynamicResource OnSurfaceVariant}" />
+              <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock Classes="TitleMedium"
+                           Text="{Binding [Resources.Server.RuntimeTitle], Source={x:Static loc:Loc.Instance}}" />
+                <TextBlock Classes="Supporting" Text="{Binding Server.RuntimeAvailability}"
+                           ToolTip.Tip="{Binding Server.ServerStatusDetail}" />
+              </StackPanel>
+            </Grid>
+
+            <StackPanel Spacing="4">
+              <TextBlock Classes="Note" Text="{Binding [Resources.Server.RuntimeRoot], Source={x:Static loc:Loc.Instance}}" />
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" IsEnabled="{Binding Server.IsEditable}">
+                <TextBox Grid.Column="0" Text="{Binding Server.ServerRuntimeRoot, Mode=TwoWay}"
+                         ToolTip.Tip="{Binding Server.ServerRuntimeRoot}"
+                         PlaceholderText="{Binding [Coop.Server.RuntimeRootPlaceholder], Source={x:Static loc:Loc.Instance}}" />
+                <Button Grid.Column="1" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding Server.ClearServerRuntimeRootCommand}"
+                        ToolTip.Tip="{Binding [Coop.Server.Clear], Source={x:Static loc:Loc.Instance}}"
+                        AutomationProperties.Name="{Binding [Coop.Server.Clear], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+                </Button>
+                <Button Grid.Column="2" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding Server.BrowseServerRuntimeRootCommand}"
+                        ToolTip.Tip="{Binding [Coop.Server.Browse], Source={x:Static loc:Loc.Instance}}"
+                        AutomationProperties.Name="{Binding [Coop.Server.Browse], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="FolderOpenOutline" Width="18" Height="18" />
+                </Button>
+              </Grid>
+            </StackPanel>
+
+            <StackPanel Spacing="6" Margin="0,4,0,0">
+              <TextBlock Classes="Note" Text="{Binding [Coop.Server.ProgramSource], Source={x:Static loc:Loc.Instance}}" />
+              <Grid ColumnDefinitions="*,*" IsEnabled="{Binding Server.IsEditable}">
+                <Button Grid.Column="0" Classes="M3Segment" Classes.active="{Binding Server.IsStoreProgramSource}"
+                        CornerRadius="18,0,0,18" Command="{Binding Server.SelectProgramSourceCommand}"
+                        CommandParameter="{x:Static coop:OverlayProgramSource.StorePackage}">
+                  <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <materialIcons:MaterialIcon Kind="Check" Width="16" Height="16" IsVisible="{Binding Server.IsStoreProgramSource}" />
+                    <TextBlock FontSize="13" VerticalAlignment="Center"
+                               Text="{Binding [Coop.Server.ProgramSource.Store], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                </Button>
+                <Button Grid.Column="1" Classes="M3Segment" Classes.active="{Binding Server.IsWin32ProgramSource}"
+                        CornerRadius="0,18,18,0" Margin="-1,0,0,0" Command="{Binding Server.SelectProgramSourceCommand}"
+                        CommandParameter="{x:Static coop:OverlayProgramSource.UnpackedDirectory}">
+                  <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <materialIcons:MaterialIcon Kind="Check" Width="16" Height="16" IsVisible="{Binding Server.IsWin32ProgramSource}" />
+                    <TextBlock FontSize="13" VerticalAlignment="Center"
+                               Text="{Binding [Coop.Server.ProgramSource.Unpacked], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                </Button>
+              </Grid>
+            </StackPanel>
+
+            <StackPanel x:Name="RuntimeUnpackedDirectory" Spacing="4" IsVisible="{Binding Server.IsWin32ProgramSource}">
+              <TextBlock Classes="Note" Text="{Binding [Coop.Server.RuntimeUnpackedRoot], Source={x:Static loc:Loc.Instance}}" />
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" IsEnabled="{Binding Server.IsEditable}">
+                <TextBox Grid.Column="0" Text="{Binding Server.RuntimeUnpackedProgramRoot, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                         ToolTip.Tip="{Binding Server.RuntimeUnpackedProgramRoot}"
+                         PlaceholderText="{Binding [Coop.Server.UnpackedRootPlaceholder], Source={x:Static loc:Loc.Instance}}" />
+                <Button Grid.Column="1" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding Server.ClearRuntimeUnpackedProgramRootCommand}"
+                        ToolTip.Tip="{Binding [Coop.Server.Clear], Source={x:Static loc:Loc.Instance}}"
+                        AutomationProperties.Name="{Binding [Coop.Server.Clear], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+                </Button>
+                <Button Grid.Column="2" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        Command="{Binding Server.BrowseRuntimeUnpackedProgramRootCommand}"
+                        ToolTip.Tip="{Binding [Coop.Server.Browse], Source={x:Static loc:Loc.Instance}}"
+                        AutomationProperties.Name="{Binding [Coop.Server.Browse], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="FolderOpenOutline" Width="18" Height="18" />
+                </Button>
+              </Grid>
+            </StackPanel>
+
+            <Border Classes="M3StatusLabel" HorizontalAlignment="Left" IsVisible="{Binding Server.ShowRoomLockNote}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <materialIcons:MaterialIcon Classes="StatusIcon" Kind="LockOutline" Width="12" Height="12" VerticalAlignment="Center" />
+                <TextBlock Classes="StatusText" Text="{Binding [Resources.Server.Locked], Source={x:Static loc:Loc.Instance}}" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="M3StatusLabel fault" HorizontalAlignment="Left" IsVisible="{Binding Server.HasLastBootAcceptanceFailure}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <materialIcons:MaterialIcon Classes="StatusIcon" Kind="CloseCircleOutline" Width="12" Height="12" VerticalAlignment="Center" />
+                <TextBlock Classes="StatusText" Text="{Binding Server.LastBootAcceptanceFailure}" />
+              </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right">
+              <Button Classes="Text" VerticalAlignment="Center"
+                      Command="{Binding Server.RefreshServerEnvironmentCommand}"
+                      Content="{Binding [Coop.Server.Refresh], Source={x:Static loc:Loc.Instance}}" />
+              <Button Classes="Outlined" VerticalAlignment="Center"
+                      Command="{Binding Server.RunDsBootAcceptanceCommand}"
+                      Content="{Binding [Coop.Server.VerifyBoot], Source={x:Static loc:Loc.Instance}}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </motion:SmoothScrollViewer>
+</UserControl>

@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AsarNexus.Contracts/AsarNexus.Contracts.csproj" />
+    <Project Path="src/AsarNexus.ConversionWorker/AsarNexus.ConversionWorker.csproj" />
+    <Project Path="src/AsarNexus.Converter/AsarNexus.Converter.csproj" />
+    <Project Path="src/AsarNexus.DsCache/AsarNexus.DsCache.csproj" />
+    <Project Path="src/AsarNexus.Launcher/AsarNexus.Launcher.csproj" />
+    <Project Path="src/AsarNexus.NexusProbe/AsarNexus.NexusProbe.csproj" />
+    <Project Path="src/AsarNexus.Probe.Core/AsarNexus.Probe.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AsarNexus.V2.Tests/AsarNexus.V2.Tests.csproj" />
+  </Folder>
+</Solution>

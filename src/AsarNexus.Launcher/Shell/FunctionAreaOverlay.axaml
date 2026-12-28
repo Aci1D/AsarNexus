@@ -1,0 +1,230 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:loc="using:AsarNexus.Launcher.Localization"
+             xmlns:motion="using:AsarNexus.Launcher.Motion"
+             xmlns:shell="using:AsarNexus.Launcher.Shell"
+             xmlns:material="using:CCSWE.Avalonia.Material"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="AsarNexus.Launcher.Shell.FunctionAreaOverlay"
+             x:DataType="vm:FunctionAreaViewModel"
+             HorizontalAlignment="Right"
+             VerticalAlignment="Bottom"
+             Margin="0,0,20,20">
+  <StackPanel Spacing="8"
+              HorizontalAlignment="Right"
+              VerticalAlignment="Bottom">
+    <!-- Action Stack: 3 fixed always-mounted secondary slots + primary button in one uniform-width right-aligned column -->
+    <StackPanel Spacing="7"
+                HorizontalAlignment="Right"
+                MinWidth="148">
+      <Button Classes="FilledTonal"
+              Classes.Destructive="{Binding SecondarySlot0.IsDestructive}"
+              IsVisible="{Binding SecondarySlot0.IsVisible}"
+              IsEnabled="{Binding SecondarySlot0.IsEnabled}"
+              HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Left"
+              Height="42"
+              MinHeight="42"
+              Padding="12,0"
+              CornerRadius="{StaticResource App.Shape.Large}"
+              Command="{Binding SecondarySlot0.Command}"
+              CommandParameter="{Binding SecondarySlot0.CommandParameter}"
+              ToolTip.Tip="{Binding SecondarySlot0.Tooltip}"
+              ToolTip.ShowOnDisabled="True">
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <materialIcons:MaterialIcon Kind="{Binding SecondarySlot0.IconKind}" Width="18" Height="18" />
+          <TextBlock Text="{Binding SecondarySlot0.Label}" FontSize="13" FontWeight="Medium" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+
+      <Button Classes="FilledTonal"
+              Classes.Destructive="{Binding SecondarySlot1.IsDestructive}"
+              IsVisible="{Binding SecondarySlot1.IsVisible}"
+              IsEnabled="{Binding SecondarySlot1.IsEnabled}"
+              HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Left"
+              Height="42"
+              MinHeight="42"
+              Padding="12,0"
+              CornerRadius="{StaticResource App.Shape.Large}"
+              Command="{Binding SecondarySlot1.Command}"
+              CommandParameter="{Binding SecondarySlot1.CommandParameter}"
+              ToolTip.Tip="{Binding SecondarySlot1.Tooltip}"
+              ToolTip.ShowOnDisabled="True">
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <materialIcons:MaterialIcon Kind="{Binding SecondarySlot1.IconKind}" Width="18" Height="18" />
+          <TextBlock Text="{Binding SecondarySlot1.Label}" FontSize="13" FontWeight="Medium" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+
+      <Button Classes="FilledTonal"
+              Classes.Destructive="{Binding SecondarySlot2.IsDestructive}"
+              IsVisible="{Binding SecondarySlot2.IsVisible}"
+              IsEnabled="{Binding SecondarySlot2.IsEnabled}"
+              HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Left"
+              Height="42"
+              MinHeight="42"
+              Padding="12,0"
+              CornerRadius="{StaticResource App.Shape.Large}"
+              Command="{Binding SecondarySlot2.Command}"
+              CommandParameter="{Binding SecondarySlot2.CommandParameter}"
+              ToolTip.Tip="{Binding SecondarySlot2.Tooltip}"
+              ToolTip.ShowOnDisabled="True">
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <materialIcons:MaterialIcon Kind="{Binding SecondarySlot2.IconKind}" Width="18" Height="18" />
+          <TextBlock Text="{Binding SecondarySlot2.Label}" FontSize="13" FontWeight="Medium" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+
+      <Button Classes="Filled"
+              IsVisible="{Binding HasPrimaryAction}"
+              HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Left"
+              Height="48"
+              MinHeight="48"
+              Padding="12,0"
+              CornerRadius="{StaticResource App.Shape.Large}"
+              Command="{Binding PrimaryActionCommand}"
+              CommandParameter="{Binding PrimaryActionCommandParameter}"
+              ToolTip.Tip="{Binding PrimaryActionDisabledReason}"
+              ToolTip.ShowOnDisabled="True">
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <materialIcons:MaterialIcon Kind="{Binding PrimaryActionIcon}" Width="20" Height="20" />
+          <TextBlock Text="{Binding PrimaryActionLabel}" FontSize="14" FontWeight="Medium" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+    </StackPanel>
+
+    <!-- Quiet Info/Progress Capsule <-> Compact DetailsCard (morphs smoothly, gliding action stack upward) -->
+    <motion:M3ContainerMorphHost HorizontalAlignment="Right"
+                                 VerticalAlignment="Bottom"
+                                 IsExpanded="{Binding IsExpanded}"
+                                 CollapsedWidth="54"
+                                 CollapsedHeight="54"
+                                 ExpandedWidth="308"
+                                 ExpandedHeight="156"
+                                 CollapsedCornerRadius="27"
+                                 ExpandedCornerRadius="20">
+      <motion:M3ContainerMorphHost.CollapsedContent>
+        <Button Classes="Text"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                MinWidth="0"
+                MinHeight="0"
+                Padding="0"
+                CornerRadius="27"
+                Command="{Binding ToggleExpandedCommand}"
+                ToolTip.Tip="{Binding [Capsule.Expand], Source={x:Static loc:Loc.Instance}}">
+          <Panel>
+            <Panel IsVisible="{Binding IsBusy}">
+              <material:CircularProgressIndicator Width="44"
+                                                  Height="44"
+                                                  Minimum="0"
+                                                  Maximum="100"
+                                                  Value="{Binding ProgressPercent}"
+                                                  IsIndeterminate="{Binding IsIndeterminate}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center" />
+              <TextBlock Classes="Numeric"
+                         Text="{Binding ProgressText}"
+                         FontSize="10"
+                         FontWeight="Medium"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         Foreground="{DynamicResource OnSurface}" />
+            </Panel>
+
+            <materialIcons:MaterialIcon Kind="InformationOutline"
+                                        Width="20" Height="20"
+                                        IsVisible="{Binding ShowIdleIcon}"
+                                        Foreground="{DynamicResource OnSurfaceVariant}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" />
+
+            <materialIcons:MaterialIcon Kind="AlertCircleOutline"
+                                        Width="22" Height="22"
+                                        IsVisible="{Binding ShowErrorIcon}"
+                                        Foreground="{DynamicResource Error}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" />
+
+          </Panel>
+        </Button>
+      </motion:M3ContainerMorphHost.CollapsedContent>
+
+      <motion:M3ContainerMorphHost.ExpandedContent>
+        <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="14,12" RowSpacing="6">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBlock Grid.Column="0"
+                       Classes="TitleMedium"
+                       Text="{Binding CurrentStageTitle}"
+                       TextTrimming="CharacterEllipsis"
+                       VerticalAlignment="Center" />
+            <Button Grid.Column="1"
+                    Classes="Icon"
+                    Width="28" Height="28" Padding="4"
+                    Command="{Binding CollapseCommand}"
+                    ToolTip.Tip="{Binding [Dialog.Close], Source={x:Static loc:Loc.Instance}}">
+              <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+            </Button>
+          </Grid>
+
+          <StackPanel Grid.Row="1" Spacing="4" VerticalAlignment="Center">
+            <shell:StageDetailTextBlock x:Name="StageDetail"
+                                        Classes="Supporting"
+                                        IsVisible="{Binding HasStageDetail}"
+                                        FullText="{Binding CurrentStageDetail}"
+                                        TextWrapping="Wrap"
+                                        MaxLines="2"
+                                        TextTrimming="PrefixCharacterEllipsis">
+              <ToolTip.Tip>
+                <TextBlock Text="{Binding #StageDetail.FullText}"
+                           TextWrapping="Wrap"
+                           MaxWidth="480" />
+              </ToolTip.Tip>
+            </shell:StageDetailTextBlock>
+            <Border Classes="M3StatusPill"
+                    HorizontalAlignment="Left"
+                    IsVisible="{Binding HasErrorCode}"
+                    Background="{DynamicResource ErrorContainer}">
+              <TextBlock Classes="Mono"
+                         FontSize="11"
+                         Text="{Binding ErrorCode}"
+                         Foreground="{DynamicResource OnErrorContainer}" />
+            </Border>
+          </StackPanel>
+
+          <Grid Grid.Row="2"
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="10"
+                IsVisible="{Binding IsBusy}">
+            <ProgressBar Grid.Column="0"
+                         Minimum="0"
+                         Maximum="100"
+                         Value="{Binding ProgressPercent}"
+                         IsIndeterminate="{Binding IsIndeterminate}"
+                         VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1"
+                       Classes="Numeric"
+                       Text="{Binding ProgressText}"
+                       FontSize="12"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource OnSurfaceVariant}" />
+          </Grid>
+
+          <Button Grid.Row="3"
+                  Classes="Text"
+                  MinHeight="28"
+                  Padding="8,2"
+                  HorizontalAlignment="Right"
+                  IsVisible="{Binding ShowCancelButton}"
+                  IsEnabled="{Binding !IsCancelling}"
+                  Command="{Binding RequestCancelCommand}"
+                  Content="{Binding CancelButtonLabel}" />
+        </Grid>
+      </motion:M3ContainerMorphHost.ExpandedContent>
+    </motion:M3ContainerMorphHost>
+  </StackPanel>
+</UserControl>

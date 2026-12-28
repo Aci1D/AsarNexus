@@ -1,0 +1,203 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
+        xmlns:motion="using:AsarNexus.Launcher.Motion"
+        xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia">
+
+  <Styles.Resources>
+    <x:Double x:Key="App.ContentMaxWidth">720</x:Double>
+    <x:Double x:Key="App.NavRailWidth">168</x:Double>
+    <x:Double x:Key="TextFieldMinHeight">40</x:Double>
+    <x:Double x:Key="TextFieldMinHeightCompact">36</x:Double>
+
+    <CornerRadius x:Key="App.Shape.Small">8</CornerRadius>
+    <CornerRadius x:Key="App.Shape.Medium">12</CornerRadius>
+    <CornerRadius x:Key="App.Shape.Large">16</CornerRadius>
+    <CornerRadius x:Key="App.Shape.ExtraLarge">28</CornerRadius>
+    <CornerRadius x:Key="App.Shape.Full">9999</CornerRadius>
+
+    <FontFamily x:Key="App.Font.Plain">Segoe UI Variable Text, Segoe UI Variable, Segoe UI, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="App.Font.Display">Segoe UI Variable Display, Segoe UI Variable, Segoe UI, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="App.Font.Mono">Cascadia Mono, Consolas, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="App.Font.Brand">avares://AsarNexus.Launcher/Assets/Fonts/#QType, Segoe UI Variable Display, Segoe UI</FontFamily>
+    <FontFamily x:Key="BrandFontFamily">Segoe UI Variable Display, Segoe UI Variable, Segoe UI, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="BodyFontFamily">Segoe UI Variable Text, Segoe UI Variable, Segoe UI, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI Variable Text, Segoe UI Variable, Segoe UI, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="CodeFontFamily">Cascadia Mono, Consolas, Microsoft YaHei UI</FontFamily>
+
+    <!-- M3ContainerMorphHost ControlTheme (both presenters stay permanently mounted) -->
+    <ControlTheme x:Key="{x:Type motion:M3ContainerMorphHost}" TargetType="motion:M3ContainerMorphHost">
+      <Setter Property="Background" Value="{DynamicResource SurfaceContainerHigh}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariant}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="PART_Surface" Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CollapsedCornerRadius}" ClipToBounds="True"
+                  HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Panel>
+              <ContentPresenter x:Name="PART_Collapsed" Content="{TemplateBinding CollapsedContent}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+              <ContentPresenter x:Name="PART_Expanded" Content="{TemplateBinding ExpandedContent}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            </Panel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+
+  <!-- Hide CCSWE drawn-chrome duplicate top-left title and Windows 4th fullscreen caption button -->
+  <Style Selector="chrome|WindowDrawnDecorations /template/ Panel#PART_TitleTextPanel > TextBlock">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="chrome|WindowDrawnDecorations /template/ Button#PART_FullScreenButton, chrome|WindowDrawnDecorations:has-fullscreen /template/ Button#PART_FullScreenButton, chrome|WindowDrawnDecorations:fullscreen /template/ Button#PART_FullScreenButton">
+    <Setter Property="IsVisible" Value="False" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="chrome|WindowDrawnDecorations /template/ StackPanel#PART_OverlayPanel">
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="chrome|WindowDrawnDecorations /template/ Button#PART_MinimizeButton, chrome|WindowDrawnDecorations /template/ Button#PART_MaximizeButton, chrome|WindowDrawnDecorations /template/ Button#PART_CloseButton">
+    <Setter Property="Height" Value="NaN" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="chrome|WindowDrawnDecorations /template/ Button#PART_MinimizeButton:pointerover /template/ ContentPresenter#PART_ContentPresenter, chrome|WindowDrawnDecorations /template/ Button#PART_MaximizeButton:pointerover /template/ ContentPresenter#PART_ContentPresenter, chrome|WindowDrawnDecorations /template/ Button#PART_CloseButton:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                   chrome|WindowDrawnDecorations /template/ Button#PART_MinimizeButton:pressed /template/ ContentPresenter#PART_ContentPresenter, chrome|WindowDrawnDecorations /template/ Button#PART_MaximizeButton:pressed /template/ ContentPresenter#PART_ContentPresenter, chrome|WindowDrawnDecorations /template/ Button#PART_CloseButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource OnSurface12}" />
+  </Style>
+  <Style Selector="chrome|WindowDrawnDecorations /template/ Button#PART_CloseButton:pointerover Path, chrome|WindowDrawnDecorations /template/ Button#PART_CloseButton:pressed Path">
+    <Setter Property="Fill" Value="{DynamicResource Error}" />
+  </Style>
+
+  <Style Selector="TextBox, ComboBox"><Setter Property="FontSize" Value="14" /></Style>
+  <Style Selector="Button.Icon"><Setter Property="MinWidth" Value="0" /><Setter Property="MinHeight" Value="0" /><Setter Property="Padding" Value="6" /></Style>
+
+  <Style Selector="TextBlock.Brand">
+    <Setter Property="FontFamily" Value="{StaticResource App.Font.Brand}" />
+    <Setter Property="FontSize" Value="19" /><Setter Property="FontWeight" Value="Light" />
+    <Setter Property="FontStretch" Value="Condensed" /><Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+  </Style>
+  <Style Selector="TextBlock.HeadlineSmall">
+    <Setter Property="FontFamily" Value="{StaticResource App.Font.Display}" />
+    <Setter Property="FontSize" Value="24" /><Setter Property="LineHeight" Value="32" />
+    <Setter Property="LetterSpacing" Value="0" /><Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+  </Style>
+  <Style Selector="TextBlock.TitleMedium">
+    <Setter Property="FontFamily" Value="{StaticResource App.Font.Plain}" />
+    <Setter Property="FontSize" Value="16" /><Setter Property="LineHeight" Value="24" />
+    <Setter Property="LetterSpacing" Value="0" /><Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+  </Style>
+  <Style Selector="TextBlock.TitleSmall">
+    <Setter Property="FontFamily" Value="{StaticResource App.Font.Plain}" />
+    <Setter Property="FontSize" Value="14" /><Setter Property="LineHeight" Value="20" />
+    <Setter Property="LetterSpacing" Value="0" /><Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+  </Style>
+  <Style Selector="TextBlock.Supporting">
+    <Setter Property="FontFamily" Value="{StaticResource App.Font.Plain}" />
+    <Setter Property="FontSize" Value="13" /><Setter Property="LineHeight" Value="19" />
+    <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariant}" /><Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.Note">
+    <Setter Property="FontFamily" Value="{StaticResource App.Font.Plain}" />
+    <Setter Property="FontSize" Value="12" /><Setter Property="LineHeight" Value="17" />
+    <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariant}" /><Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.Mono">
+    <Setter Property="FontFamily" Value="{StaticResource App.Font.Mono}" />
+    <Setter Property="FontSize" Value="12" /><Setter Property="LineHeight" Value="18" />
+    <Setter Property="FontFeatures" Value="tnum" /><Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+  </Style>
+  <Style Selector="TextBlock.Numeric"><Setter Property="FontFeatures" Value="tnum" /></Style>
+
+  <Style Selector="Border.M3Card">
+    <Setter Property="Background" Value="{DynamicResource Surface}" /><Setter Property="BorderBrush" Value="{DynamicResource OutlineVariant}" />
+    <Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="{StaticResource App.Shape.Large}" /><Setter Property="Padding" Value="20" />
+  </Style>
+  <Style Selector="Border.M3CardFilled">
+    <Setter Property="Background" Value="{DynamicResource SurfaceContainer}" /><Setter Property="CornerRadius" Value="{StaticResource App.Shape.Large}" /><Setter Property="Padding" Value="16" />
+  </Style>
+  <Style Selector="Border.M3Divider"><Setter Property="Height" Value="1" /><Setter Property="Background" Value="{DynamicResource OutlineVariant}" /></Style>
+  <Style Selector="Border.M3StatusPill"><Setter Property="CornerRadius" Value="{StaticResource App.Shape.Full}" /><Setter Property="Padding" Value="10,3" /><Setter Property="Background" Value="{DynamicResource SurfaceContainerHigh}" /></Style>
+
+  <!-- Light/Dark Safe Native M3 State Layer Tint for Custom Text-Themed Buttons -->
+  <Style Selector="Button.NavDestination /template/ Border#PART_StateLayer, Button.M3ListItem /template/ Border#PART_StateLayer, Button.TitleBarChip /template/ Border#PART_StateLayer, Button.InlineLink /template/ Border#PART_StateLayer">
+    <Setter Property="Background" Value="{DynamicResource OnSurface}" />
+  </Style>
+
+  <Style Selector="Button.M3ListItem">
+    <Setter Property="Theme" Value="{StaticResource M3TextButton}" />
+    <Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="14,12" /><Setter Property="MinWidth" Value="0" /><Setter Property="MinHeight" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="{StaticResource App.Shape.Medium}" />
+  </Style>
+  <Style Selector="Button.M3Segment">
+    <Setter Property="Theme" Value="{StaticResource M3OutlinedButton}" />
+    <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Outline}" /><Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="0" /><Setter Property="MinWidth" Value="0" /><Setter Property="MinHeight" Value="36" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="VerticalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Button.M3Segment.active">
+    <Setter Property="Background" Value="{DynamicResource SecondaryContainer}" /><Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainer}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Secondary}" /><Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Button.FilterChip">
+    <Setter Property="Theme" Value="{StaticResource M3OutlinedButton}" />
+    <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariant}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariant}" /><Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource App.Shape.Small}" /><Setter Property="Padding" Value="8,2" />
+    <Setter Property="MinWidth" Value="0" /><Setter Property="MinHeight" Value="26" />
+  </Style>
+  <Style Selector="Button.FilterChip.active"><Setter Property="Background" Value="{DynamicResource SecondaryContainer}" /><Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainer}" /><Setter Property="BorderBrush" Value="{DynamicResource Secondary}" /></Style>
+  <Style Selector="Button.FilterChip.errorActive"><Setter Property="Background" Value="{DynamicResource ErrorContainer}" /><Setter Property="Foreground" Value="{DynamicResource OnErrorContainer}" /><Setter Property="BorderBrush" Value="{DynamicResource Error}" /></Style>
+
+  <Style Selector="Button.NavDestination">
+    <Setter Property="Theme" Value="{StaticResource M3TextButton}" />
+    <Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="12,0" /><Setter Property="MinWidth" Value="0" /><Setter Property="MinHeight" Value="0" /><Setter Property="Height" Value="48" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="CornerRadius" Value="{StaticResource App.Shape.ExtraLarge}" /><Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariant}" />
+  </Style>
+  <Style Selector="Button.NavDestination.selected"><Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainer}" /></Style>
+
+  <Style Selector="Button.TitleBarChip">
+    <Setter Property="Theme" Value="{StaticResource M3TextButton}" />
+    <Setter Property="Height" Value="30" /><Setter Property="MinWidth" Value="30" /><Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="7,0" /><Setter Property="CornerRadius" Value="{StaticResource App.Shape.Full}" />
+    <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariant}" />
+  </Style>
+  <Style Selector="Button.TitleBarChip.active"><Setter Property="Background" Value="{DynamicResource SecondaryContainer}" /><Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainer}" /></Style>
+
+  <Style Selector="Button.InlineLink">
+    <Setter Property="Theme" Value="{StaticResource M3TextButton}" />
+    <Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="2,0" /><Setter Property="MinWidth" Value="0" /><Setter Property="MinHeight" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource Primary}" /><Setter Property="Cursor" Value="Hand" />
+  </Style>
+
+  <!-- Status surfaces: normal state stays neutral; attention uses Tertiary, faults use Error, both as containers. -->
+  <Style Selector="Border.M3Banner">
+    <Setter Property="CornerRadius" Value="{StaticResource App.Shape.Medium}" /><Setter Property="Padding" Value="12,8" />
+    <Setter Property="Background" Value="{DynamicResource SurfaceContainerHigh}" />
+  </Style>
+  <Style Selector="Border.M3Banner.attention"><Setter Property="Background" Value="{DynamicResource TertiaryContainer}" /></Style>
+  <Style Selector="Border.M3Banner.fault"><Setter Property="Background" Value="{DynamicResource ErrorContainer}" /></Style>
+  <Style Selector="Border.M3StatusLabel">
+    <Setter Property="CornerRadius" Value="{StaticResource App.Shape.Small}" /><Setter Property="Padding" Value="6,1,8,1" />
+    <Setter Property="Background" Value="{DynamicResource TertiaryContainer}" />
+  </Style>
+  <Style Selector="Border.M3StatusLabel.fault"><Setter Property="Background" Value="{DynamicResource ErrorContainer}" /></Style>
+  <Style Selector="Border.M3Banner.attention TextBlock.StatusText, Border.M3StatusLabel TextBlock.StatusText"><Setter Property="Foreground" Value="{DynamicResource OnTertiaryContainer}" /></Style>
+  <Style Selector="Border.M3Banner.attention materialIcons|MaterialIcon.StatusIcon, Border.M3StatusLabel materialIcons|MaterialIcon.StatusIcon"><Setter Property="Foreground" Value="{DynamicResource OnTertiaryContainer}" /></Style>
+  <Style Selector="Border.M3Banner.fault TextBlock.StatusText, Border.M3StatusLabel.fault TextBlock.StatusText"><Setter Property="Foreground" Value="{DynamicResource OnErrorContainer}" /></Style>
+  <Style Selector="Border.M3Banner.fault materialIcons|MaterialIcon.StatusIcon, Border.M3StatusLabel.fault materialIcons|MaterialIcon.StatusIcon"><Setter Property="Foreground" Value="{DynamicResource OnErrorContainer}" /></Style>
+  <Style Selector="TextBlock.StatusText"><Setter Property="FontSize" Value="12" /><Setter Property="LineHeight" Value="17" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+</Styles>

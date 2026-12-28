@@ -1,0 +1,677 @@
+{
+  "Format": 1,
+  "Rules": "asar-material-layout-1",
+  "PackageFullName": "Microsoft.Halo5Forge_1.194.6192.2_x64__8wekyb3d8bbwe",
+  "ImageTimestamp": 1520325666,
+  "ImageBytes": 122789888,
+  "SourceModuleTablesSha256": "d4dc698b2f3ec56c9fb82a2d4e77d50801251f8a742d9adb168cca00352f5db4",
+  "ProcessModified": false,
+  "Shaders": [
+    {
+      "AssetId": "00000000004E4371",
+      "Name": "shaders\\material_shaders\\surfaces\\generic\\generic_selfillum.material_shader",
+      "SourceTagSha256": "d775f7af0a62195298280f1eac84e044271e698d9bd776a76474acc12042e05f",
+      "SourceParametersSha256": "3A539382B9179BDAD7FB614F7E506D12997DA07B80FB6B77063574D60BF1D946",
+      "NativeParametersSha256": "C43B7351CE016197D072B593E9BD2762DA1C1B0EA0CCE34BCE6252FAB4041B7C",
+      "Parameters": [
+        {
+          "Name": 4134825595,
+          "Kind": 4,
+          "SourceIndex": 1,
+          "TargetIndex": 1,
+          "SourceOffset": 16,
+          "SourceSize": 12,
+          "TargetOffset": 16,
+          "TargetSize": 12
+        },
+        {
+          "Name": 3873994087,
+          "Kind": 4,
+          "SourceIndex": 2,
+          "TargetIndex": 2,
+          "SourceOffset": 32,
+          "SourceSize": 12,
+          "TargetOffset": 32,
+          "TargetSize": 12
+        },
+        {
+          "Name": 298878080,
+          "Kind": 1,
+          "SourceIndex": 4,
+          "TargetIndex": 3,
+          "SourceOffset": 64,
+          "SourceSize": 4,
+          "TargetOffset": 44,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3465055940,
+          "Kind": 1,
+          "SourceIndex": 5,
+          "TargetIndex": 4,
+          "SourceOffset": 68,
+          "SourceSize": 4,
+          "TargetOffset": 48,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3259799475,
+          "Kind": 1,
+          "SourceIndex": 6,
+          "TargetIndex": 5,
+          "SourceOffset": 72,
+          "SourceSize": 4,
+          "TargetOffset": 52,
+          "TargetSize": 4
+        },
+        {
+          "Name": 2690565043,
+          "Kind": 1,
+          "SourceIndex": 7,
+          "TargetIndex": 6,
+          "SourceOffset": 76,
+          "SourceSize": 4,
+          "TargetOffset": 56,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1843542203,
+          "Kind": 1,
+          "SourceIndex": 8,
+          "TargetIndex": 7,
+          "SourceOffset": 80,
+          "SourceSize": 4,
+          "TargetOffset": 60,
+          "TargetSize": 4
+        },
+        {
+          "Name": 2377376943,
+          "Kind": 1,
+          "SourceIndex": 11,
+          "TargetIndex": 11,
+          "SourceOffset": 128,
+          "SourceSize": 4,
+          "TargetOffset": 112,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3225018985,
+          "Kind": 1,
+          "SourceIndex": 12,
+          "TargetIndex": 12,
+          "SourceOffset": 132,
+          "SourceSize": 4,
+          "TargetOffset": 116,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1769330944,
+          "Kind": 1,
+          "SourceIndex": 13,
+          "TargetIndex": 13,
+          "SourceOffset": 136,
+          "SourceSize": 4,
+          "TargetOffset": 120,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1753091353,
+          "Kind": 4,
+          "SourceIndex": 15,
+          "TargetIndex": 15,
+          "SourceOffset": 160,
+          "SourceSize": 12,
+          "TargetOffset": 144,
+          "TargetSize": 12
+        },
+        {
+          "Name": 1697529113,
+          "Kind": 1,
+          "SourceIndex": 16,
+          "TargetIndex": 16,
+          "SourceOffset": 172,
+          "SourceSize": 4,
+          "TargetOffset": 156,
+          "TargetSize": 4
+        },
+        {
+          "Name": 2902204771,
+          "Kind": 1,
+          "SourceIndex": 17,
+          "TargetIndex": 17,
+          "SourceOffset": 176,
+          "SourceSize": 4,
+          "TargetOffset": 160,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1887225765,
+          "Kind": 0,
+          "SourceIndex": 161,
+          "TargetIndex": 161,
+          "SourceOffset": 0,
+          "SourceSize": 0,
+          "TargetOffset": 0,
+          "TargetSize": 0
+        },
+        {
+          "Name": 316641185,
+          "Kind": 0,
+          "SourceIndex": 162,
+          "TargetIndex": 162,
+          "SourceOffset": 1,
+          "SourceSize": 3,
+          "TargetOffset": 1,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1074018160,
+          "Kind": 0,
+          "SourceIndex": 163,
+          "TargetIndex": 163,
+          "SourceOffset": 2,
+          "SourceSize": 6,
+          "TargetOffset": 2,
+          "TargetSize": 5
+        },
+        {
+          "Name": 2629315418,
+          "Kind": 0,
+          "SourceIndex": 164,
+          "TargetIndex": 164,
+          "SourceOffset": 3,
+          "SourceSize": 7,
+          "TargetOffset": 3,
+          "TargetSize": 6
+        },
+        {
+          "Name": 3171687540,
+          "Kind": 0,
+          "SourceIndex": 165,
+          "TargetIndex": 165,
+          "SourceOffset": 4,
+          "SourceSize": 9,
+          "TargetOffset": 4,
+          "TargetSize": 8
+        },
+        {
+          "Name": 1993947439,
+          "Kind": 0,
+          "SourceIndex": 166,
+          "TargetIndex": 166,
+          "SourceOffset": 5,
+          "SourceSize": 65535,
+          "TargetOffset": 5,
+          "TargetSize": 65535
+        }
+      ]
+    },
+    {
+      "AssetId": "7289123AC89C350F",
+      "Name": "shaders\\material_shaders\\surfaces\\generic\\generic_nodetailnormal.material_shader",
+      "SourceTagSha256": "0f68a0bc45922ef60b6c0fb4f0d6541bfeafed992af500900b3cc15c7160a827",
+      "SourceParametersSha256": "0977741237CDEB41AD60A449294E00D0079869EB26433A7B492C5C10925A782B",
+      "NativeParametersSha256": "3B9AEC09E600CABAA7CEE7BF4166FBF90AA8D46C36E24454DBCBD4F03D31CD54",
+      "Parameters": [
+        {
+          "Name": 4134825595,
+          "Kind": 4,
+          "SourceIndex": 1,
+          "TargetIndex": 1,
+          "SourceOffset": 16,
+          "SourceSize": 12,
+          "TargetOffset": 16,
+          "TargetSize": 12
+        },
+        {
+          "Name": 3873994087,
+          "Kind": 4,
+          "SourceIndex": 2,
+          "TargetIndex": 2,
+          "SourceOffset": 32,
+          "SourceSize": 12,
+          "TargetOffset": 32,
+          "TargetSize": 12
+        },
+        {
+          "Name": 298878080,
+          "Kind": 1,
+          "SourceIndex": 4,
+          "TargetIndex": 3,
+          "SourceOffset": 64,
+          "SourceSize": 4,
+          "TargetOffset": 44,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3465055940,
+          "Kind": 1,
+          "SourceIndex": 5,
+          "TargetIndex": 4,
+          "SourceOffset": 68,
+          "SourceSize": 4,
+          "TargetOffset": 48,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3259799475,
+          "Kind": 1,
+          "SourceIndex": 6,
+          "TargetIndex": 5,
+          "SourceOffset": 72,
+          "SourceSize": 4,
+          "TargetOffset": 52,
+          "TargetSize": 4
+        },
+        {
+          "Name": 2690565043,
+          "Kind": 1,
+          "SourceIndex": 7,
+          "TargetIndex": 6,
+          "SourceOffset": 76,
+          "SourceSize": 4,
+          "TargetOffset": 56,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1843542203,
+          "Kind": 1,
+          "SourceIndex": 8,
+          "TargetIndex": 7,
+          "SourceOffset": 80,
+          "SourceSize": 4,
+          "TargetOffset": 60,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1887225765,
+          "Kind": 0,
+          "SourceIndex": 153,
+          "TargetIndex": 153,
+          "SourceOffset": 0,
+          "SourceSize": 0,
+          "TargetOffset": 0,
+          "TargetSize": 0
+        },
+        {
+          "Name": 316641185,
+          "Kind": 0,
+          "SourceIndex": 154,
+          "TargetIndex": 154,
+          "SourceOffset": 1,
+          "SourceSize": 3,
+          "TargetOffset": 1,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1074018160,
+          "Kind": 0,
+          "SourceIndex": 155,
+          "TargetIndex": 155,
+          "SourceOffset": 2,
+          "SourceSize": 6,
+          "TargetOffset": 2,
+          "TargetSize": 5
+        },
+        {
+          "Name": 1993947439,
+          "Kind": 0,
+          "SourceIndex": 156,
+          "TargetIndex": 156,
+          "SourceOffset": 3,
+          "SourceSize": 65535,
+          "TargetOffset": 3,
+          "TargetSize": 65535
+        }
+      ]
+    },
+    {
+      "AssetId": "00000000004E4376",
+      "Name": "shaders\\material_shaders\\surfaces\\generic\\generic_color_detail.material_shader",
+      "SourceTagSha256": "8977eb83bcd3600833109381995b1907cd309258526f9e1faafc17f07ad6fe8a",
+      "SourceParametersSha256": "B011A6A548ED94FB28DD04B65D531796FF8AF42049AFA0370F3144178E1F283A",
+      "NativeParametersSha256": "AC851E69C93A5A35907DC2CDC92218F01A561DE8B4E8A21139D9256BE3E405B6",
+      "Parameters": [
+        {
+          "Name": 4134825595,
+          "Kind": 4,
+          "SourceIndex": 1,
+          "TargetIndex": 1,
+          "SourceOffset": 16,
+          "SourceSize": 12,
+          "TargetOffset": 16,
+          "TargetSize": 12
+        },
+        {
+          "Name": 3873994087,
+          "Kind": 4,
+          "SourceIndex": 2,
+          "TargetIndex": 2,
+          "SourceOffset": 32,
+          "SourceSize": 12,
+          "TargetOffset": 32,
+          "TargetSize": 12
+        },
+        {
+          "Name": 298878080,
+          "Kind": 1,
+          "SourceIndex": 4,
+          "TargetIndex": 3,
+          "SourceOffset": 64,
+          "SourceSize": 4,
+          "TargetOffset": 44,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3465055940,
+          "Kind": 1,
+          "SourceIndex": 5,
+          "TargetIndex": 4,
+          "SourceOffset": 68,
+          "SourceSize": 4,
+          "TargetOffset": 48,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3259799475,
+          "Kind": 1,
+          "SourceIndex": 6,
+          "TargetIndex": 5,
+          "SourceOffset": 72,
+          "SourceSize": 4,
+          "TargetOffset": 52,
+          "TargetSize": 4
+        },
+        {
+          "Name": 2690565043,
+          "Kind": 1,
+          "SourceIndex": 7,
+          "TargetIndex": 6,
+          "SourceOffset": 76,
+          "SourceSize": 4,
+          "TargetOffset": 56,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1843542203,
+          "Kind": 1,
+          "SourceIndex": 8,
+          "TargetIndex": 7,
+          "SourceOffset": 80,
+          "SourceSize": 4,
+          "TargetOffset": 60,
+          "TargetSize": 4
+        },
+        {
+          "Name": 2377376943,
+          "Kind": 1,
+          "SourceIndex": 11,
+          "TargetIndex": 11,
+          "SourceOffset": 128,
+          "SourceSize": 4,
+          "TargetOffset": 112,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3225018985,
+          "Kind": 1,
+          "SourceIndex": 12,
+          "TargetIndex": 12,
+          "SourceOffset": 132,
+          "SourceSize": 4,
+          "TargetOffset": 116,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1769330944,
+          "Kind": 1,
+          "SourceIndex": 13,
+          "TargetIndex": 13,
+          "SourceOffset": 136,
+          "SourceSize": 4,
+          "TargetOffset": 120,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3326740184,
+          "Kind": 1,
+          "SourceIndex": 15,
+          "TargetIndex": 15,
+          "SourceOffset": 160,
+          "SourceSize": 4,
+          "TargetOffset": 144,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1616659574,
+          "Kind": 1,
+          "SourceIndex": 16,
+          "TargetIndex": 16,
+          "SourceOffset": 164,
+          "SourceSize": 4,
+          "TargetOffset": 148,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1887225765,
+          "Kind": 0,
+          "SourceIndex": 160,
+          "TargetIndex": 160,
+          "SourceOffset": 0,
+          "SourceSize": 0,
+          "TargetOffset": 0,
+          "TargetSize": 0
+        },
+        {
+          "Name": 316641185,
+          "Kind": 0,
+          "SourceIndex": 161,
+          "TargetIndex": 161,
+          "SourceOffset": 1,
+          "SourceSize": 3,
+          "TargetOffset": 1,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1074018160,
+          "Kind": 0,
+          "SourceIndex": 162,
+          "TargetIndex": 162,
+          "SourceOffset": 2,
+          "SourceSize": 6,
+          "TargetOffset": 2,
+          "TargetSize": 5
+        },
+        {
+          "Name": 2629315418,
+          "Kind": 0,
+          "SourceIndex": 163,
+          "TargetIndex": 163,
+          "SourceOffset": 3,
+          "SourceSize": 7,
+          "TargetOffset": 3,
+          "TargetSize": 6
+        },
+        {
+          "Name": 3243118990,
+          "Kind": 0,
+          "SourceIndex": 164,
+          "TargetIndex": 164,
+          "SourceOffset": 4,
+          "SourceSize": 9,
+          "TargetOffset": 4,
+          "TargetSize": 8
+        },
+        {
+          "Name": 1993947439,
+          "Kind": 0,
+          "SourceIndex": 165,
+          "TargetIndex": 165,
+          "SourceOffset": 5,
+          "SourceSize": 65535,
+          "TargetOffset": 5,
+          "TargetSize": 65535
+        }
+      ]
+    },
+    {
+      "AssetId": "000000000063162C",
+      "Name": "shaders\\material_shaders\\surfaces\\generic\\generic_fresnel90_dist.material_shader",
+      "SourceTagSha256": "0394839a65154ac7321062b00994e9b6b55285cc481fb7f5aa73118dce6f30e5",
+      "SourceParametersSha256": "36735FFBEBFE4F65E864D6426A197E5802829F8B93DDF3093013AFB0310AE03F",
+      "NativeParametersSha256": "AC896577D9583F4E8FA92B911AB46C11A542E6428270E28830FB18A3328D861D",
+      "Parameters": [
+        {
+          "Name": 4134825595,
+          "Kind": 4,
+          "SourceIndex": 1,
+          "TargetIndex": 1,
+          "SourceOffset": 16,
+          "SourceSize": 12,
+          "TargetOffset": 16,
+          "TargetSize": 12
+        },
+        {
+          "Name": 3873994087,
+          "Kind": 4,
+          "SourceIndex": 2,
+          "TargetIndex": 2,
+          "SourceOffset": 32,
+          "SourceSize": 12,
+          "TargetOffset": 32,
+          "TargetSize": 12
+        },
+        {
+          "Name": 298878080,
+          "Kind": 1,
+          "SourceIndex": 4,
+          "TargetIndex": 3,
+          "SourceOffset": 64,
+          "SourceSize": 4,
+          "TargetOffset": 44,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3465055940,
+          "Kind": 1,
+          "SourceIndex": 5,
+          "TargetIndex": 4,
+          "SourceOffset": 68,
+          "SourceSize": 4,
+          "TargetOffset": 48,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3259799475,
+          "Kind": 1,
+          "SourceIndex": 6,
+          "TargetIndex": 5,
+          "SourceOffset": 72,
+          "SourceSize": 4,
+          "TargetOffset": 52,
+          "TargetSize": 4
+        },
+        {
+          "Name": 2690565043,
+          "Kind": 1,
+          "SourceIndex": 7,
+          "TargetIndex": 6,
+          "SourceOffset": 76,
+          "SourceSize": 4,
+          "TargetOffset": 56,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1843542203,
+          "Kind": 1,
+          "SourceIndex": 8,
+          "TargetIndex": 7,
+          "SourceOffset": 80,
+          "SourceSize": 4,
+          "TargetOffset": 60,
+          "TargetSize": 4
+        },
+        {
+          "Name": 2377376943,
+          "Kind": 1,
+          "SourceIndex": 11,
+          "TargetIndex": 11,
+          "SourceOffset": 128,
+          "SourceSize": 4,
+          "TargetOffset": 112,
+          "TargetSize": 4
+        },
+        {
+          "Name": 3225018985,
+          "Kind": 1,
+          "SourceIndex": 12,
+          "TargetIndex": 12,
+          "SourceOffset": 132,
+          "SourceSize": 4,
+          "TargetOffset": 116,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1769330944,
+          "Kind": 1,
+          "SourceIndex": 13,
+          "TargetIndex": 13,
+          "SourceOffset": 136,
+          "SourceSize": 4,
+          "TargetOffset": 120,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1887225765,
+          "Kind": 0,
+          "SourceIndex": 160,
+          "TargetIndex": 160,
+          "SourceOffset": 0,
+          "SourceSize": 0,
+          "TargetOffset": 0,
+          "TargetSize": 0
+        },
+        {
+          "Name": 316641185,
+          "Kind": 0,
+          "SourceIndex": 161,
+          "TargetIndex": 161,
+          "SourceOffset": 1,
+          "SourceSize": 3,
+          "TargetOffset": 1,
+          "TargetSize": 4
+        },
+        {
+          "Name": 1074018160,
+          "Kind": 0,
+          "SourceIndex": 162,
+          "TargetIndex": 162,
+          "SourceOffset": 2,
+          "SourceSize": 6,
+          "TargetOffset": 2,
+          "TargetSize": 5
+        },
+        {
+          "Name": 2629315418,
+          "Kind": 0,
+          "SourceIndex": 163,
+          "TargetIndex": 163,
+          "SourceOffset": 3,
+          "SourceSize": 7,
+          "TargetOffset": 3,
+          "TargetSize": 6
+        },
+        {
+          "Name": 1993947439,
+          "Kind": 0,
+          "SourceIndex": 164,
+          "TargetIndex": 164,
+          "SourceOffset": 4,
+          "SourceSize": 65535,
+          "TargetOffset": 4,
+          "TargetSize": 65535
+        }
+      ]
+    }
+  ]
+}

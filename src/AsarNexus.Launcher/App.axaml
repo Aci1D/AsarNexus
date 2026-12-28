@@ -1,0 +1,12 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:material="using:CCSWE.Avalonia.Material"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="AsarNexus.Launcher.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <material:MaterialTheme DensityStyle="Compact" />
+        <materialIcons:MaterialIconStyles />
+        <StyleInclude Source="avares://AsarNexus.Launcher/Theming/DesignTokens.axaml" />
+    </Application.Styles>
+</Application>

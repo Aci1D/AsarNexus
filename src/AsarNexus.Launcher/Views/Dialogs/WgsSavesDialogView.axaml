@@ -1,0 +1,124 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:loc="using:AsarNexus.Launcher.Localization"
+             xmlns:material="using:CCSWE.Avalonia.Material"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="AsarNexus.Launcher.Views.Dialogs.WgsSavesDialogView"
+             x:DataType="vm:WgsSavesDialogViewModel">
+  <StackPanel Spacing="10">
+    <Border Classes="M3Banner attention" IsVisible="{Binding IsForgeRunning}">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+        <materialIcons:MaterialIcon Grid.Column="0" Classes="StatusIcon" Kind="InformationOutline" Width="16" Height="16" VerticalAlignment="Top" Margin="0,1,0,0" />
+        <TextBlock Grid.Column="1" Classes="StatusText"
+                   Text="{Binding [Launch.Wgs.ForgeRunningHint], Source={x:Static loc:Loc.Instance}}" />
+      </Grid>
+    </Border>
+
+    <Border Classes="M3Banner attention" IsVisible="{Binding HasPendingRecovery}">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+        <materialIcons:MaterialIcon Grid.Column="0" Classes="StatusIcon" Kind="AlertCircleOutline" Width="16" Height="16" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Classes="StatusText" VerticalAlignment="Center"
+                   Text="{Binding [Launch.Wgs.RollbackPending], Source={x:Static loc:Loc.Instance}}" />
+        <Button Grid.Column="2" Classes="FilledTonal" VerticalAlignment="Center"
+                Command="{Binding RollbackPendingRecoveryCommand}"
+                Content="{Binding [Launch.Wgs.RollbackAction], Source={x:Static loc:Loc.Instance}}" />
+      </Grid>
+    </Border>
+
+    <StackPanel Spacing="4" IsVisible="{Binding HasMultipleLocations}">
+      <TextBlock Classes="Note" Text="{Binding [Launch.Wgs.ProfileLocation], Source={x:Static loc:Loc.Instance}}" />
+      <ComboBox HorizontalAlignment="Stretch"
+                ItemsSource="{Binding Locations}"
+                SelectedItem="{Binding SelectedLocation, Mode=TwoWay}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:WgsLocationItemViewModel">
+            <TextBlock Text="{Binding Summary}" TextTrimming="CharacterEllipsis" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+    </StackPanel>
+
+    <!-- Create Backup & Refresh Row -->
+    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+      <TextBox Grid.Column="0"
+               PlaceholderText="{Binding [Launch.Wgs.BackupNotePlaceholder], Source={x:Static loc:Loc.Instance}}"
+               Text="{Binding BackupNote, Mode=TwoWay}"
+               IsEnabled="{Binding CanCreateBackup}" />
+      <Button Grid.Column="1" Classes="Filled" VerticalAlignment="Center"
+              Command="{Binding CreateBackupCommand}"
+              Content="{Binding [Launch.Wgs.CreateBackup], Source={x:Static loc:Loc.Instance}}" />
+      <Button Grid.Column="2" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+              Command="{Binding RefreshCommand}"
+              ToolTip.Tip="{Binding [Launch.Wgs.Refresh], Source={x:Static loc:Loc.Instance}}">
+        <materialIcons:MaterialIcon Kind="Refresh" Width="18" Height="18" />
+      </Button>
+    </Grid>
+
+    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsBusy}">
+      <material:CircularProgressIndicator IsIndeterminate="True" Width="16" Height="16" />
+      <TextBlock Classes="Note" Text="{Binding [Capsule.Working], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" />
+    </StackPanel>
+
+    <Border Classes="M3Banner fault" IsVisible="{Binding HasError}">
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="2">
+        <materialIcons:MaterialIcon Grid.Column="0" Classes="StatusIcon" Kind="AlertCircleOutline" Width="16" Height="16" VerticalAlignment="Top" Margin="0,1,0,0" />
+        <TextBlock Grid.Column="1" Classes="StatusText" Text="{Binding ErrorMessage}" />
+        <TextBlock Grid.Row="1" Grid.Column="1" Classes="StatusText" FontFamily="{StaticResource App.Font.Mono}"
+                   IsVisible="{Binding HasErrorCode}" Text="{Binding ErrorCode}" />
+      </Grid>
+    </Border>
+    <TextBlock Classes="Note" IsVisible="{Binding HasStatusMessage}"
+               Text="{Binding StatusMessage}" TextWrapping="Wrap" />
+
+    <TextBlock Classes="Supporting"
+               IsVisible="{Binding IsEmptyBackups}"
+               HorizontalAlignment="Center"
+               Margin="0,10"
+               Text="{Binding [Launch.Wgs.EmptyBackups], Source={x:Static loc:Loc.Instance}}" />
+
+    <!-- Flat Divider-Separated Backup Rows -->
+    <ScrollViewer MaxHeight="164"
+                  IsVisible="{Binding HasBackups}"
+                  HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+      <ItemsControl ItemsSource="{Binding Backups}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:WgsBackupItemViewModel">
+            <StackPanel Spacing="4">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,4">
+                <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Classes="TitleSmall" Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="Note" Text="{Binding TimestampText}" />
+                  <TextBlock Classes="Note" Text="{Binding SizeText}" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Panel Grid.Column="1" VerticalAlignment="Center">
+                  <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding ShowDefaultActions}">
+                    <Button Classes="Text" MinHeight="30" Padding="8,0" Command="{Binding BeginRestoreCommand}"
+                            Content="{Binding [Launch.Wgs.Restore], Source={x:Static loc:Loc.Instance}}" />
+                    <Button Classes="Text" MinHeight="30" Padding="8,0" Command="{Binding BeginDeleteCommand}"
+                            Content="{Binding [Launch.Wgs.Delete], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsConfirmingRestore}">
+                    <Button Classes="Filled" MinHeight="30" Padding="8,0" Command="{Binding ConfirmRestoreCommand}"
+                            Content="{Binding [Launch.Wgs.ConfirmRestore], Source={x:Static loc:Loc.Instance}}" />
+                    <Button Classes="Text" MinHeight="30" Padding="8,0" Command="{Binding CancelConfirmCommand}"
+                            Content="{Binding [Dialog.Cancel], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsConfirmingDelete}">
+                    <Button Classes="Destructive" MinHeight="30" Padding="8,0" Command="{Binding ConfirmDeleteCommand}"
+                            Content="{Binding [Launch.Wgs.ConfirmDelete], Source={x:Static loc:Loc.Instance}}" />
+                    <Button Classes="Text" MinHeight="30" Padding="8,0" Command="{Binding CancelConfirmCommand}"
+                            Content="{Binding [Dialog.Cancel], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                </Panel>
+              </Grid>
+              <Border Classes="M3Divider" />
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </StackPanel>
+</UserControl>

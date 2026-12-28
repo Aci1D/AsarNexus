@@ -1,0 +1,178 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:loc="using:AsarNexus.Launcher.Localization"
+             xmlns:motion="using:AsarNexus.Launcher.Motion"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="AsarNexus.Launcher.Views.LaunchView"
+             x:DataType="vm:LaunchViewModel">
+  <motion:SmoothScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <Grid Margin="24,12,24,128">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MaxWidth="{StaticResource App.ContentMaxWidth}" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <StackPanel Grid.Column="0" Spacing="14" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+        <!-- Page Header & Compact Resource Chip -->
+        <StackPanel Spacing="4">
+          <TextBlock Classes="HeadlineSmall" Text="{Binding [Launch.Title], Source={x:Static loc:Loc.Instance}}" />
+          <Button Classes="Outlined"
+                  HorizontalAlignment="Left"
+                  Margin="0,8,0,0"
+                  MinHeight="32"
+                  Padding="12,0"
+                  CornerRadius="{StaticResource App.Shape.Full}"
+                  Command="{Binding OpenResourcesCommand}"
+                  ToolTip.Tip="{Binding [Launch.Readiness.OpenConverter], Source={x:Static loc:Loc.Instance}}">
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <materialIcons:MaterialIcon Kind="{Binding ReadinessIcon}" Width="15" Height="15" />
+              <TextBlock FontSize="12" Text="{Binding ReadinessHeadline}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <!-- Card 1: Display Settings -->
+        <Border Classes="M3Card">
+          <StackPanel Spacing="14" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+            <TextBlock Classes="TitleMedium" Text="{Binding [Launch.Display.Title], Source={x:Static loc:Loc.Instance}}" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+              <TextBlock Grid.Column="0" Classes="TitleSmall" FontWeight="Normal"
+                         Text="{Binding [Launch.Display.HighFps], Source={x:Static loc:Loc.Instance}}"
+                         VerticalAlignment="Center" />
+              <ToggleSwitch Grid.Column="1"
+                            IsChecked="{Binding HighFrameRate, Mode=TwoWay}"
+                            OnContent="" OffContent=""
+                            VerticalAlignment="Center" />
+            </Grid>
+
+            <!-- 2-Column Grid: Target FPS / Screen Mode / Resolution -->
+            <Grid ColumnDefinitions="*,16,*" RowDefinitions="Auto,Auto" RowSpacing="12">
+              <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                <TextBlock Classes="Note" Text="{Binding [Launch.Display.TargetFps], Source={x:Static loc:Loc.Instance}}" />
+                <ComboBox HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding FrameRateOptions}"
+                          SelectedIndex="{Binding SelectedFrameRateIndex, Mode=TwoWay}">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:LaunchOptionItem">
+                      <TextBlock Classes="Numeric" Text="{Binding Label}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+              </StackPanel>
+
+              <StackPanel Grid.Row="0" Grid.Column="2" Spacing="4">
+                <TextBlock Classes="Note" Text="{Binding [Launch.Display.ScreenMode], Source={x:Static loc:Loc.Instance}}" />
+                <ComboBox HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding ScreenModeOptions}"
+                          SelectedIndex="{Binding SelectedScreenModeIndex, Mode=TwoWay}">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:LaunchOptionItem">
+                      <TextBlock Text="{Binding Label}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+              </StackPanel>
+
+              <StackPanel Grid.Row="1" Grid.Column="0" Spacing="4">
+                <TextBlock Classes="Note" Text="{Binding [Launch.Display.Resolution], Source={x:Static loc:Loc.Instance}}" />
+                <ComboBox HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding ResolutionOptions}"
+                          SelectedIndex="{Binding SelectedResolutionIndex, Mode=TwoWay}">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:LaunchOptionItem">
+                      <TextBlock Classes="Numeric" Text="{Binding Label}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+              </StackPanel>
+            </Grid>
+
+            <!-- Inline FOV Slider & Plain Readout -->
+            <Grid ColumnDefinitions="Auto,*,40" ColumnSpacing="14">
+              <TextBlock Grid.Column="0" Classes="TitleSmall" FontWeight="Normal"
+                         Text="{Binding [Launch.Display.Fov], Source={x:Static loc:Loc.Instance}}"
+                         VerticalAlignment="Center" />
+              <Slider Grid.Column="1"
+                      Minimum="60" Maximum="120"
+                      TickFrequency="1" IsSnapToTickEnabled="True"
+                      Value="{Binding FieldOfView, Mode=TwoWay}"
+                      VerticalAlignment="Center" />
+              <TextBlock Grid.Column="2" Classes="Numeric"
+                         TextAlignment="Right" VerticalAlignment="Center"
+                         Text="{Binding FovDisplayText}" />
+            </Grid>
+
+            <!-- Performance Overlay Row (Off / FPS Only / Full Info, F4 toggle) -->
+            <Grid ColumnDefinitions="*,180" ColumnSpacing="16">
+              <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Classes="TitleSmall" FontWeight="Normal"
+                           Text="{Binding [Launch.Display.PerfOverlay], Source={x:Static loc:Loc.Instance}}" />
+                <TextBlock Classes="Note"
+                           Text="{Binding [Launch.Display.PerfOverlayHint], Source={x:Static loc:Loc.Instance}}" />
+              </StackPanel>
+              <ComboBox Grid.Column="1"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        ItemsSource="{Binding PerfOverlayOptions}"
+                        SelectedIndex="{Binding SelectedPerfOverlayIndex, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:LaunchOptionItem">
+                    <TextBlock Text="{Binding Label}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </Grid>
+
+          </StackPanel>
+        </Border>
+
+        <!-- Card 2: 3 Flat Divider-Separated List Rows -->
+        <Border Classes="M3Card" Padding="8">
+          <StackPanel motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+            <Button Classes="M3ListItem" Command="{Binding OpenSpartanDialogCommand}">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Grid.Column="0" Spacing="2">
+                  <TextBlock Classes="TitleSmall"
+                             Text="{Binding [Launch.Spartan.Button], Source={x:Static loc:Loc.Instance}}" />
+                  <TextBlock Classes="Supporting" Text="{Binding SpartanSummary}" />
+                </StackPanel>
+                <materialIcons:MaterialIcon Grid.Column="1" Kind="ChevronRight" Width="20" Height="20"
+                                            Foreground="{DynamicResource OnSurfaceVariant}" VerticalAlignment="Center" />
+              </Grid>
+            </Button>
+
+            <Border Classes="M3Divider" Margin="14,0" />
+
+            <Button Classes="M3ListItem" Command="{Binding OpenKeybindDialogCommand}">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Grid.Column="0" Spacing="2">
+                  <TextBlock Classes="TitleSmall"
+                             Text="{Binding [Launch.Keybind.Button], Source={x:Static loc:Loc.Instance}}" />
+                </StackPanel>
+                <materialIcons:MaterialIcon Grid.Column="1" Kind="ChevronRight" Width="20" Height="20"
+                                            Foreground="{DynamicResource OnSurfaceVariant}" VerticalAlignment="Center" />
+              </Grid>
+            </Button>
+
+            <Border Classes="M3Divider" Margin="14,0" />
+
+            <Button Classes="M3ListItem" Command="{Binding OpenWgsSavesDialogCommand}">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Grid.Column="0" Spacing="2">
+                  <TextBlock Classes="TitleSmall"
+                             Text="{Binding [Launch.Wgs.Button], Source={x:Static loc:Loc.Instance}}" />
+                  <TextBlock Classes="Supporting"
+                             Text="{Binding [Launch.Wgs.Subtitle], Source={x:Static loc:Loc.Instance}}" />
+                </StackPanel>
+                <materialIcons:MaterialIcon Grid.Column="1" Kind="ChevronRight" Width="20" Height="20"
+                                            Foreground="{DynamicResource OnSurfaceVariant}" VerticalAlignment="Center" />
+              </Grid>
+            </Button>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </motion:SmoothScrollViewer>
+</UserControl>

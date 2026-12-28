@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:chrome="using:Avalonia.Controls.Chrome"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:loc="using:AsarNexus.Launcher.Localization"
+             xmlns:motion="using:AsarNexus.Launcher.Motion"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="AsarNexus.Launcher.Shell.NavigationRail"
+             x:DataType="vm:ShellViewModel"
+             Width="{StaticResource App.NavRailWidth}">
+  <Border Background="{DynamicResource SurfaceContainerLow}">
+    <Grid RowDefinitions="44,*">
+      <Border Grid.Row="0"
+              Background="Transparent"
+              chrome:WindowDecorationProperties.ElementRole="TitleBar" />
+
+      <DockPanel Grid.Row="1"
+                 Margin="12,0,12,16"
+                 LastChildFill="True">
+        <Button DockPanel.Dock="Top"
+                Classes="BrandTrigger"
+                Margin="12,0,12,24"
+                Padding="0" MinWidth="0" MinHeight="0"
+                HorizontalAlignment="Left"
+                Cursor="Hand"
+                Command="{Binding ShowDiaryCommand}">
+          <Button.Template>
+            <ControlTemplate>
+              <ContentPresenter Content="{TemplateBinding Content}" />
+            </ControlTemplate>
+          </Button.Template>
+          <Button.Styles>
+            <Style Selector="Button.BrandTrigger:pointerover TextBlock">
+              <Setter Property="Opacity" Value="0.75" />
+            </Style>
+          </Button.Styles>
+          <TextBlock Classes="Brand"
+                     Text="{Binding [App.Name], Source={x:Static loc:Loc.Instance}}" />
+        </Button>
+
+        <Grid VerticalAlignment="Top">
+          <Border Height="48"
+                  CornerRadius="{StaticResource App.Shape.ExtraLarge}"
+                  Background="{DynamicResource SecondaryContainer}"
+                  VerticalAlignment="Top"
+                  HorizontalAlignment="Stretch"
+                  IsHitTestVisible="False"
+                  motion:NavigationRailIndicatorBehavior.IsIndicator="True"
+                  motion:NavigationRailIndicatorBehavior.SelectedIndex="{Binding SelectedSectionIndex}"
+                  motion:NavigationRailIndicatorBehavior.ItemStride="52" />
+
+          <StackPanel Spacing="4">
+            <Button Classes="NavDestination"
+                    Classes.selected="{Binding IsLaunchSelected}"
+                    Command="{Binding NavigateToSectionCommand}"
+                    CommandParameter="{x:Static vm:NavSection.Launch}">
+              <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Panel Width="22" Height="22">
+                  <materialIcons:MaterialIcon Kind="PlayOutline" Width="22" Height="22" IsVisible="{Binding !IsLaunchSelected}" />
+                  <materialIcons:MaterialIcon Kind="Play" Width="22" Height="22" IsVisible="{Binding IsLaunchSelected}" />
+                </Panel>
+                <TextBlock Text="{Binding [Shell.Nav.Launch], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" FontSize="14" />
+              </StackPanel>
+            </Button>
+
+            <Button Classes="NavDestination"
+                    Classes.selected="{Binding IsCoopSelected}"
+                    Command="{Binding NavigateToSectionCommand}"
+                    CommandParameter="{x:Static vm:NavSection.Coop}">
+              <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Panel Width="22" Height="22">
+                  <materialIcons:MaterialIcon Kind="AccountGroupOutline" Width="22" Height="22" IsVisible="{Binding !IsCoopSelected}" />
+                  <materialIcons:MaterialIcon Kind="AccountGroup" Width="22" Height="22" IsVisible="{Binding IsCoopSelected}" />
+                </Panel>
+                <TextBlock Text="{Binding [Shell.Nav.Coop], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" FontSize="14" />
+              </StackPanel>
+            </Button>
+
+            <Button Classes="NavDestination"
+                    Classes.selected="{Binding IsResourcesSelected}"
+                    Command="{Binding NavigateToSectionCommand}"
+                    CommandParameter="{x:Static vm:NavSection.Resources}">
+              <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Panel Width="22" Height="22">
+                  <materialIcons:MaterialIcon Kind="PackageVariantClosed" Width="22" Height="22" IsVisible="{Binding !IsResourcesSelected}" />
+                  <materialIcons:MaterialIcon Kind="PackageVariant" Width="22" Height="22" IsVisible="{Binding IsResourcesSelected}" />
+                </Panel>
+                <TextBlock Text="{Binding [Shell.Nav.Converter], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" FontSize="14" />
+              </StackPanel>
+            </Button>
+
+            <Button Classes="NavDestination"
+                    Classes.selected="{Binding IsDiagnosticsSelected}"
+                    Command="{Binding NavigateToSectionCommand}"
+                    CommandParameter="{x:Static vm:NavSection.Diagnostics}">
+              <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Panel Width="22" Height="22">
+                  <materialIcons:MaterialIcon Kind="TextBoxSearchOutline" Width="22" Height="22" IsVisible="{Binding !IsDiagnosticsSelected}" />
+                  <materialIcons:MaterialIcon Kind="TextBoxSearch" Width="22" Height="22" IsVisible="{Binding IsDiagnosticsSelected}" />
+                </Panel>
+                <TextBlock Text="{Binding [Shell.Nav.Diagnostics], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" FontSize="14" />
+              </StackPanel>
+            </Button>
+
+            <Button Classes="NavDestination"
+                    Classes.selected="{Binding IsAboutSelected}"
+                    Command="{Binding NavigateToSectionCommand}"
+                    CommandParameter="{x:Static vm:NavSection.About}">
+              <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Panel Width="22" Height="22">
+                  <materialIcons:MaterialIcon Kind="InformationOutline" Width="22" Height="22" IsVisible="{Binding !IsAboutSelected}" />
+                  <materialIcons:MaterialIcon Kind="Information" Width="22" Height="22" IsVisible="{Binding IsAboutSelected}" />
+                </Panel>
+                <TextBlock Text="{Binding [Shell.Nav.About], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" FontSize="14" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </DockPanel>
+    </Grid>
+  </Border>
+</UserControl>

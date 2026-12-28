@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>AsarNexus.ConversionWorker</AssemblyName>
+    <PublishAot>true</PublishAot>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AsarNexus.Contracts\AsarNexus.Contracts.csproj" />
+    <ProjectReference Include="..\AsarNexus.Converter\AsarNexus.Converter.csproj" />
+    <ProjectReference Include="..\AsarNexus.DsCache\AsarNexus.DsCache.csproj" />
+  </ItemGroup>
+
+</Project>

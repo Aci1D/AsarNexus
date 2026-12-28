@@ -1,0 +1,542 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:client="using:AsarNexus.Launcher.Client"
+             xmlns:loc="using:AsarNexus.Launcher.Localization"
+             xmlns:motion="using:AsarNexus.Launcher.Motion"
+             xmlns:material="using:CCSWE.Avalonia.Material"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="AsarNexus.Launcher.Views.CoopView"
+             x:DataType="vm:CoopViewModel">
+  <UserControl.Styles>
+    <!-- Room progress: labels and connecting lines -->
+    <Style Selector="TextBlock.StepLabel">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariant}" />
+    </Style>
+    <Style Selector="TextBlock.StepLabel.done">
+      <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+    </Style>
+    <Style Selector="TextBlock.StepLabel.active">
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="{DynamicResource Primary}" />
+    </Style>
+    <Style Selector="Border.StepLine">
+      <Setter Property="Height" Value="2" />
+      <Setter Property="MinWidth" Value="12" />
+      <Setter Property="CornerRadius" Value="1" />
+      <Setter Property="Margin" Value="8,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource OutlineVariant}" />
+    </Style>
+    <Style Selector="Border.StepLine.done">
+      <Setter Property="Background" Value="{DynamicResource Primary}" />
+    </Style>
+
+    <Style Selector="TextBlock.FormLabel">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariant}" />
+    </Style>
+    <Style Selector="TextBlock.ListTitle">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Foreground" Value="{DynamicResource OnSurface}" />
+    </Style>
+    <Style Selector="TextBlock.TitleSmall.muted">
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="Foreground" Value="{DynamicResource OnSurfaceVariant}" />
+    </Style>
+    <Style Selector="Border.InsetPanel">
+      <Setter Property="Background" Value="{DynamicResource SurfaceContainerLow}" />
+      <Setter Property="CornerRadius" Value="{StaticResource App.Shape.Medium}" />
+      <Setter Property="Padding" Value="14,12" />
+    </Style>
+    <Style Selector="Border.EndpointRow">
+      <Setter Property="Background" Value="{DynamicResource SurfaceContainerHigh}" />
+      <Setter Property="CornerRadius" Value="{StaticResource App.Shape.Medium}" />
+      <Setter Property="Padding" Value="12,2,4,2" />
+    </Style>
+  </UserControl.Styles>
+
+  <motion:SmoothScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <Grid Margin="24,12,24,248">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MaxWidth="{StaticResource App.ContentMaxWidth}" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <StackPanel Grid.Column="0"
+                  Spacing="14"
+                  motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+        <TextBlock Classes="HeadlineSmall" Text="{Binding [Coop.Title], Source={x:Static loc:Loc.Instance}}" />
+
+        <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsCleanupInProgress}">
+          <material:CircularProgressIndicator IsIndeterminate="True" Width="16" Height="16" />
+          <TextBlock Classes="Supporting" Text="{Binding [Coop.Stage.CleaningUp], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <!-- ==================== COMPACT VIRTUAL LAN CARD (OPTIONAL) ==================== -->
+        <Border Classes="M3Card" Padding="20,16" IsVisible="{Binding ShowVlanCard}">
+          <StackPanel Spacing="10" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+              <materialIcons:MaterialIcon Grid.Column="0" Kind="Earth" Width="20" Height="20" VerticalAlignment="Center"
+                                          Foreground="{DynamicResource Primary}" />
+              <TextBlock Grid.Column="1" Classes="TitleMedium" VerticalAlignment="Center"
+                         Text="{Binding [Coop.Vlan.Title], Source={x:Static loc:Loc.Instance}}" />
+              <Border Grid.Column="2" Classes="M3StatusPill" VerticalAlignment="Center">
+                <TextBlock FontSize="12" FontWeight="Medium" Text="{Binding VlanStatusText}" />
+              </Border>
+            </Grid>
+
+            <!-- Setup state (Stopped / Faulted, before entering a room) -->
+            <StackPanel Spacing="10" IsVisible="{Binding ShowVlanSetupControls}">
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <TextBox Grid.Column="0" FontFamily="{StaticResource App.Font.Mono}"
+                         PlaceholderText="{Binding [Coop.Vlan.CodePlaceholder], Source={x:Static loc:Loc.Instance}}"
+                         Text="{Binding VlanJoinCodeInput, Mode=TwoWay}" />
+                <Button Grid.Column="1" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        IsVisible="{Binding HasVlanJoinCodeInput}"
+                        Command="{Binding ClearVlanJoinCodeCommand}"
+                        ToolTip.Tip="{Binding [Coop.Vlan.Action.ClearCode], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+                </Button>
+                <Button Grid.Column="2" Classes="FilledTonal" VerticalAlignment="Center"
+                        Command="{Binding JoinVlanCommand}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <materialIcons:MaterialIcon Kind="LanConnect" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding [Coop.Vlan.Action.Join], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                </Button>
+              </Grid>
+
+              <WrapPanel ItemSpacing="8" LineSpacing="6">
+                <Button Classes="Outlined" Command="{Binding StartHostVlanCommand}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <materialIcons:MaterialIcon Kind="PlusNetworkOutline" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding [Coop.Vlan.Action.Create], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                </Button>
+              </WrapPanel>
+
+              <Expander HorizontalAlignment="Stretch" IsExpanded="{Binding IsVlanRelayExpanderOpen, Mode=TwoWay}">
+                <Expander.Header>
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <materialIcons:MaterialIcon Grid.Column="0" Kind="ServerNetwork" Width="18" Height="18" VerticalAlignment="Center"
+                                                Foreground="{DynamicResource OnSurfaceVariant}" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                      <TextBlock Classes="ListTitle" VerticalAlignment="Center"
+                                 Text="{Binding [Coop.Vlan.Advanced.Title], Source={x:Static loc:Loc.Instance}}" />
+                      <TextBlock Classes="Note" VerticalAlignment="Center" Text="{Binding VlanRelaySummary}" />
+                    </StackPanel>
+                  </Grid>
+                </Expander.Header>
+                <Grid Margin="0,4,0,0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBox Grid.Column="0" FontFamily="{StaticResource App.Font.Mono}"
+                           AcceptsReturn="True" MinHeight="64" MaxHeight="120" TextWrapping="Wrap"
+                           PlaceholderText="{Binding [Coop.Vlan.RelayPlaceholder], Source={x:Static loc:Loc.Instance}}"
+                           Text="{Binding VlanCustomRelayNodes, Mode=TwoWay}" />
+                  <Button Grid.Column="1" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                          IsEnabled="{Binding HasVlanCustomRelayNodes}"
+                          Command="{Binding ClearVlanCustomRelayNodesCommand}"
+                          ToolTip.Tip="{Binding [Coop.Vlan.Action.ClearCode], Source={x:Static loc:Loc.Instance}}">
+                    <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+                  </Button>
+                </Grid>
+              </Expander>
+            </StackPanel>
+
+            <!-- Active state (Downloading / Starting / WaitingForHost / Connected / Stopping) -->
+            <StackPanel Spacing="8" IsVisible="{Binding IsVlanActive}">
+              <TextBlock Classes="Note" TextWrapping="Wrap" IsVisible="{Binding ShowVlanHostWaitingRoom}"
+                         Text="{Binding [Coop.Vlan.HostWaitingRoom], Source={x:Static loc:Loc.Instance}}" />
+              <TextBlock Classes="Note" TextWrapping="Wrap" IsVisible="{Binding ShowVlanHostCodeReady}"
+                         Text="{Binding [Coop.Vlan.HostCodeReady], Source={x:Static loc:Loc.Instance}}" />
+
+              <WrapPanel ItemSpacing="8" LineSpacing="6">
+                <Button Classes="Filled" IsVisible="{Binding ShowVlanHostCodeReady}"
+                        Command="{Binding CopyVlanJoinCodeCommand}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <materialIcons:MaterialIcon Kind="ContentCopy" Width="16" Height="16" VerticalAlignment="Center" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding [Coop.Vlan.Action.CopyCode], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                </Button>
+                <Button Classes="Outlined" IsVisible="{Binding ShowVlanHostCodeReady}"
+                        Command="{Binding RotateInviteCommand}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <materialIcons:MaterialIcon Kind="Autorenew" Width="16" Height="16" VerticalAlignment="Center" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding [Coop.Vlan.Action.RefreshCode], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                </Button>
+                <Button Classes="Outlined" Command="{Binding StopVlanCommand}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <materialIcons:MaterialIcon Kind="LanDisconnect" Width="16" Height="16" VerticalAlignment="Center" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding [Coop.Vlan.Action.Stop], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                </Button>
+              </WrapPanel>
+            </StackPanel>
+
+            <TextBlock Classes="Note"
+                       IsVisible="{Binding HasVlanError}"
+                       Foreground="{DynamicResource Error}"
+                       Text="{Binding VlanErrorText}" />
+          </StackPanel>
+        </Border>
+
+        <!-- ==================== UNJOINED SETUP ==================== -->
+        <StackPanel Spacing="14" IsVisible="{Binding ShowUnjoinedSetup}" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+          <!-- Card 1: Join Room (shortest path, always first) -->
+          <Border Classes="M3Card" Padding="20,16">
+            <StackPanel Spacing="10" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <materialIcons:MaterialIcon Kind="LinkVariant" Width="20" Height="20" VerticalAlignment="Center"
+                                            Foreground="{DynamicResource Primary}" />
+                <TextBlock Classes="TitleMedium" VerticalAlignment="Center" Text="{Binding [Coop.JoinSection], Source={x:Static loc:Loc.Instance}}" />
+              </StackPanel>
+
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <TextBox Grid.Column="0" FontFamily="{StaticResource App.Font.Mono}"
+                         PlaceholderText="{Binding [Coop.Invite.Placeholder], Source={x:Static loc:Loc.Instance}}"
+                         Text="{Binding JoinInviteUri, Mode=TwoWay}" />
+                <Button Grid.Column="1" Classes="Icon" Width="36" Height="36" VerticalAlignment="Center"
+                        IsVisible="{Binding HasJoinInviteText}"
+                        Command="{Binding ClearInviteUriCommand}"
+                        ToolTip.Tip="{Binding [Coop.Action.ClearInvite], Source={x:Static loc:Loc.Instance}}">
+                  <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+                </Button>
+                <Button Grid.Column="2" Classes="FilledTonal" VerticalAlignment="Center"
+                        Command="{Binding JoinStagingCommand}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <materialIcons:MaterialIcon Kind="Login" Width="18" Height="18" VerticalAlignment="Center" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding [Coop.Action.JoinStaging], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                </Button>
+              </Grid>
+
+              <Border Classes="InsetPanel" IsVisible="{Binding HasInvitePreview}">
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="4">
+                  <TextBlock Grid.Row="0" Grid.Column="0" Classes="Note" VerticalAlignment="Center"
+                             Text="{Binding [Coop.Invite.PreviewEndpoint], Source={x:Static loc:Loc.Instance}}" />
+                  <WrapPanel Grid.Row="0" Grid.Column="1" ItemSpacing="12" VerticalAlignment="Center">
+                    <TextBlock Classes="Mono" Text="{Binding InvitePreviewEndpoint}" />
+                    <TextBlock Classes="Note" VerticalAlignment="Center" Text="{Binding InvitePreviewSummary}" />
+                  </WrapPanel>
+                  <TextBlock Grid.Row="1" Grid.Column="0" Classes="Note" VerticalAlignment="Center"
+                             Text="{Binding [Coop.Invite.PreviewFingerprint], Source={x:Static loc:Loc.Instance}}" />
+                  <TextBlock Grid.Row="1" Grid.Column="1" Classes="Mono"
+                             Text="{Binding InvitePreviewFingerprintPrefix}" ToolTip.Tip="{Binding InvitePreviewFingerprintFull}" />
+                </Grid>
+              </Border>
+
+              <TextBlock Classes="Note"
+                         IsVisible="{Binding HasInvitePreviewError}"
+                         Foreground="{DynamicResource Error}"
+                         Text="{Binding InvitePreviewError}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Card 2: Create Room -->
+          <Border Classes="M3Card" Padding="20,16">
+            <StackPanel Spacing="12" Grid.IsSharedSizeScope="True" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <materialIcons:MaterialIcon Kind="HomePlusOutline" Width="20" Height="20" VerticalAlignment="Center"
+                                            Foreground="{DynamicResource Primary}" />
+                <TextBlock Classes="TitleMedium" VerticalAlignment="Center" Text="{Binding [Coop.HostSection], Source={x:Static loc:Loc.Instance}}" />
+              </StackPanel>
+
+              <!-- Host Mode Segment -->
+              <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,*">
+                  <Button Grid.Column="0" Classes="M3Segment" Classes.active="{Binding IsLocalHostMode}"
+                          CornerRadius="18,0,0,18"
+                          Command="{Binding SelectHostModeCommand}"
+                          CommandParameter="{x:Static client:CoopHostMode.LocalHostLeader}">
+                    <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <materialIcons:MaterialIcon Kind="Check" Width="16" Height="16" IsVisible="{Binding IsLocalHostMode}" />
+                      <TextBlock VerticalAlignment="Center" FontSize="13"
+                                 Text="{Binding [Coop.Mode.LocalHost], Source={x:Static loc:Loc.Instance}}" />
+                    </StackPanel>
+                  </Button>
+                  <Button Grid.Column="1" Classes="M3Segment" Classes.active="{Binding IsDedicatedMode}"
+                          CornerRadius="0,18,18,0" Margin="-1,0,0,0"
+                          Command="{Binding SelectHostModeCommand}"
+                          CommandParameter="{x:Static client:CoopHostMode.DedicatedUnattended}">
+                    <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <materialIcons:MaterialIcon Kind="Check" Width="16" Height="16" IsVisible="{Binding IsDedicatedMode}" />
+                      <TextBlock VerticalAlignment="Center" FontSize="13"
+                                 Text="{Binding [Coop.Mode.Dedicated], Source={x:Static loc:Loc.Instance}}" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+                <TextBlock Classes="Note" IsVisible="{Binding IsDedicatedMode}"
+                           Text="{Binding [Coop.Mode.DedicatedHint], Source={x:Static loc:Loc.Instance}}" />
+              </StackPanel>
+
+              <!-- Nickname (Local Host only) -->
+              <Grid IsVisible="{Binding IsLocalHostMode}" ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="CoopFormLabel" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Classes="FormLabel" Text="{Binding [Coop.Nickname], Source={x:Static loc:Loc.Instance}}" />
+                <TextBox Grid.Column="1" MaxLength="32" Text="{Binding PlayerDisplayName, Mode=TwoWay}" />
+              </Grid>
+
+              <!-- Advertised TCP Address + LAN quick-fill -->
+              <Grid ColumnSpacing="14" RowSpacing="6" RowDefinitions="Auto,Auto">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="CoopFormLabel" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Classes="FormLabel" Text="{Binding [Coop.Endpoint.Tcp], Source={x:Static loc:Loc.Instance}}" />
+                <TextBox Grid.Row="0" Grid.Column="1" FontFamily="{StaticResource App.Font.Mono}"
+                         IsEnabled="{Binding !IsVlanHostActive}"
+                         PlaceholderText="{Binding [Coop.Endpoint.TcpPlaceholder], Source={x:Static loc:Loc.Instance}}"
+                         Text="{Binding AdvertisedTcpEndpoint, Mode=TwoWay}" />
+
+                <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6"
+                      IsVisible="{Binding HasLocalAdapters}" IsEnabled="{Binding !IsVlanHostActive}">
+                  <TextBlock Grid.Column="0" Classes="Note" VerticalAlignment="Top" Margin="0,5,0,0"
+                             Text="{Binding [Coop.Endpoint.FillLocalIp], Source={x:Static loc:Loc.Instance}}" />
+                  <ItemsControl Grid.Column="1" ItemsSource="{Binding LocalAdapterItems}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate><WrapPanel ItemSpacing="6" LineSpacing="4" /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:LocalIpQuickFillItem">
+                        <Button Classes="FilterChip" Command="{Binding FillCommand}"
+                                ToolTip.Tip="{Binding EndpointPreview}">
+                          <TextBlock Classes="Mono" FontSize="11" Text="{Binding IpAddress}" />
+                        </Button>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <Button Grid.Column="2" Classes="Icon" Width="28" Height="28" Padding="4" VerticalAlignment="Top"
+                          Command="{Binding RefreshLocalAdaptersCommand}"
+                          ToolTip.Tip="{Binding [Diagnostics.Session.Refresh], Source={x:Static loc:Loc.Instance}}">
+                    <materialIcons:MaterialIcon Kind="Refresh" Width="14" Height="14" />
+                  </Button>
+                </Grid>
+              </Grid>
+
+              <!-- CheckBox, not ToggleSwitch: a checked ToggleSwitch's brush transitions NRE when the page is detached -->
+              <CheckBox IsEnabled="{Binding !IsVlanHostActive}"
+                        IsChecked="{Binding UdpMatchesTcp, Mode=TwoWay}"
+                        Content="{Binding [Coop.Endpoint.SameUdpAsTcp], Source={x:Static loc:Loc.Instance}}" />
+
+              <Grid IsVisible="{Binding !UdpMatchesTcp}" ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="CoopFormLabel" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Classes="FormLabel" Text="{Binding [Coop.Endpoint.Udp], Source={x:Static loc:Loc.Instance}}" />
+                <TextBox Grid.Column="1" FontFamily="{StaticResource App.Font.Mono}"
+                         IsEnabled="{Binding !IsVlanHostActive}"
+                         PlaceholderText="{Binding [Coop.Endpoint.UdpPlaceholder], Source={x:Static loc:Loc.Instance}}"
+                         Text="{Binding AdvertisedUdpEndpoint, Mode=TwoWay}" />
+              </Grid>
+
+              <TextBlock Classes="Note"
+                         IsVisible="{Binding HasNetworkValidationError}"
+                         Foreground="{DynamicResource Error}"
+                         Text="{Binding NetworkValidationError}" />
+
+              <!-- Advanced Network (collapsed; header shows the current listen endpoint) -->
+              <Expander HorizontalAlignment="Stretch">
+                <Expander.Header>
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <materialIcons:MaterialIcon Grid.Column="0" Kind="LanConnect" Width="20" Height="20" VerticalAlignment="Center"
+                                                Foreground="{DynamicResource OnSurfaceVariant}" />
+                    <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+                      <TextBlock Classes="ListTitle" Text="{Binding [Coop.Advanced.Title], Source={x:Static loc:Loc.Instance}}" />
+                      <TextBlock Classes="Note" FontFamily="{StaticResource App.Font.Mono}" Text="{Binding ListenSummary}" />
+                    </StackPanel>
+                  </Grid>
+                </Expander.Header>
+                <StackPanel Spacing="10" Margin="0,4,0,0" IsEnabled="{Binding !IsVlanHostActive}">
+                  <Grid ColumnDefinitions="*,120" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0" Spacing="4">
+                      <TextBlock Classes="Note" Text="{Binding [Coop.Listen.Address], Source={x:Static loc:Loc.Instance}}" />
+                      <TextBox FontFamily="{StaticResource App.Font.Mono}" Text="{Binding ListenAddress, Mode=TwoWay}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="4">
+                      <TextBlock Classes="Note" Text="{Binding [Coop.Listen.Port], Source={x:Static loc:Loc.Instance}}" />
+                      <TextBox FontFamily="{StaticResource App.Font.Mono}" Text="{Binding ListenPortText, Mode=TwoWay}" />
+                    </StackPanel>
+                  </Grid>
+                  <CheckBox IsChecked="{Binding UseLoopbackListenOnly, Mode=TwoWay}"
+                            Content="{Binding [Coop.Listen.LocalhostToggle], Source={x:Static loc:Loc.Instance}}" />
+                </StackPanel>
+              </Expander>
+
+              <!-- Server: read-only summary; settings live on Resources > Server.
+                   Tonal list row (not material:Card: its brush transitions NRE when a page is detached on navigation). -->
+              <Button Classes="M3ListItem" Background="{DynamicResource SurfaceContainerHigh}" Padding="14,10"
+                      Command="{Binding OpenResourcesCommand}"
+                      ToolTip.Tip="{Binding [Coop.Server.OpenSettings], Source={x:Static loc:Loc.Instance}}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                  <Panel Grid.Column="0" VerticalAlignment="Center">
+                    <materialIcons:MaterialIcon Kind="Dns" Width="22" Height="22"
+                                                Foreground="{DynamicResource Primary}"
+                                                IsVisible="{Binding Server.IsDsRuntimeReady}" />
+                    <materialIcons:MaterialIcon Kind="AlertCircleOutline" Width="22" Height="22"
+                                                Foreground="{DynamicResource Tertiary}"
+                                                IsVisible="{Binding !Server.IsDsRuntimeReady}" />
+                  </Panel>
+                  <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+                    <TextBlock Classes="ListTitle" TextTrimming="CharacterEllipsis">
+                      <Run Text="{Binding [Coop.Server.LocalLabel], Source={x:Static loc:Loc.Instance}}" /><Run Text="{Binding Server.ServerStatusDetail}" />
+                    </TextBlock>
+                    <TextBlock Classes="Note" TextTrimming="CharacterEllipsis"
+                               Text="{Binding [Coop.Server.OpenSettings], Source={x:Static loc:Loc.Instance}}" />
+                  </StackPanel>
+                  <materialIcons:MaterialIcon Grid.Column="2" Kind="ChevronRight" Width="20" Height="20" VerticalAlignment="Center"
+                                              Foreground="{DynamicResource OnSurfaceVariant}" />
+                </Grid>
+              </Button>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- ==================== ACTIVE ROOM WORKBENCH ==================== -->
+        <StackPanel Spacing="14" IsVisible="{Binding IsInActiveRoom}" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+          <!-- Room status: filled card, distinct from the outlined member list -->
+          <Border Classes="M3CardFilled" Padding="20,16">
+            <StackPanel Spacing="12" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+              <Grid ColumnDefinitions="Auto,*,Auto,*,Auto">
+                <TextBlock Grid.Column="0" Classes="StepLabel"
+                           Classes.active="{Binding IsStageOpenLobby}" Classes.done="{Binding Stage1Completed}"
+                           Text="{Binding [Coop.Step.OpenRoom], Source={x:Static loc:Loc.Instance}}" />
+                <Border Grid.Column="1" Classes="StepLine" Classes.done="{Binding Stage1Completed}" />
+                <TextBlock Grid.Column="2" Classes="StepLabel"
+                           Classes.active="{Binding IsStageLeaderLobbyReady}" Classes.done="{Binding Stage2Completed}"
+                           Text="{Binding [Coop.Step.Lobby], Source={x:Static loc:Loc.Instance}}" />
+                <Border Grid.Column="3" Classes="StepLine" Classes.done="{Binding Stage2Completed}" />
+                <TextBlock Grid.Column="4" Classes="StepLabel"
+                           Classes.active="{Binding IsStageInMatch}"
+                           Text="{Binding [Coop.Step.InMatch], Source={x:Static loc:Loc.Instance}}" />
+              </Grid>
+
+              <TextBlock Classes="Supporting" Foreground="{DynamicResource OnSurface}" Text="{Binding CurrentStageBannerText}" />
+
+              <StackPanel Spacing="8" IsVisible="{Binding ShowHostInviteBar}">
+                <StackPanel Spacing="8" IsVisible="{Binding !IsVlanHostActive}">
+                  <Border Classes="EndpointRow">
+                    <Grid ColumnDefinitions="40,*,Auto" ColumnSpacing="8">
+                      <TextBlock Grid.Column="0" Classes="Note" VerticalAlignment="Center" Text="TCP" />
+                      <TextBlock Grid.Column="1" Classes="Mono" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                 Text="{Binding ActiveAdvertisedTcpEndpoint}" ToolTip.Tip="{Binding ActiveAdvertisedTcpEndpoint}" />
+                      <Button Grid.Column="2" Classes="Icon" Width="32" Height="32" Padding="6"
+                              Command="{Binding CopyEndpointCommand}" CommandParameter="{Binding ActiveAdvertisedTcpEndpoint}"
+                              ToolTip.Tip="{Binding [Coop.Action.CopyEndpoint], Source={x:Static loc:Loc.Instance}}">
+                        <materialIcons:MaterialIcon Kind="ContentCopy" Width="16" Height="16" />
+                      </Button>
+                    </Grid>
+                  </Border>
+                  <Border Classes="EndpointRow">
+                    <Grid ColumnDefinitions="40,*,Auto" ColumnSpacing="8">
+                      <TextBlock Grid.Column="0" Classes="Note" VerticalAlignment="Center" Text="UDP" />
+                      <TextBlock Grid.Column="1" Classes="Mono" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                 Text="{Binding ActiveAdvertisedUdpEndpoint}" ToolTip.Tip="{Binding ActiveAdvertisedUdpEndpoint}" />
+                      <Button Grid.Column="2" Classes="Icon" Width="32" Height="32" Padding="6"
+                              Command="{Binding CopyEndpointCommand}" CommandParameter="{Binding ActiveAdvertisedUdpEndpoint}"
+                              ToolTip.Tip="{Binding [Coop.Action.CopyEndpoint], Source={x:Static loc:Loc.Instance}}">
+                        <materialIcons:MaterialIcon Kind="ContentCopy" Width="16" Height="16" />
+                      </Button>
+                    </Grid>
+                  </Border>
+                  <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                    <Button Classes="Filled" Command="{Binding CopyInviteCommand}">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <materialIcons:MaterialIcon Kind="ShareVariantOutline" Width="18" Height="18" VerticalAlignment="Center" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding [Coop.Action.CopyInvite], Source={x:Static loc:Loc.Instance}}" />
+                      </StackPanel>
+                    </Button>
+                    <Button Classes="Outlined" Command="{Binding RotateInviteCommand}">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <materialIcons:MaterialIcon Kind="Autorenew" Width="18" Height="18" VerticalAlignment="Center" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding [Coop.Action.RotateInvite], Source={x:Static loc:Loc.Instance}}" />
+                      </StackPanel>
+                    </Button>
+                  </StackPanel>
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="M3Card" Padding="20,16">
+            <StackPanel Spacing="4" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+              <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,4">
+                <TextBlock Classes="TitleMedium" VerticalAlignment="Center" Text="{Binding [Coop.Seat.Header], Source={x:Static loc:Loc.Instance}}" />
+                <Border Classes="M3StatusPill" VerticalAlignment="Center">
+                  <TextBlock Classes="Numeric" FontSize="12" FontWeight="Medium" Text="{Binding OccupancyText}" />
+                </Border>
+              </StackPanel>
+
+              <ItemsControl ItemsSource="{Binding Seats}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:CoopSeatItemViewModel">
+                    <StackPanel>
+                      <material:Divider IsVisible="{Binding ShowTopDivider}" />
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,8" MinHeight="36">
+                        <StackPanel Grid.Column="0" Spacing="3" VerticalAlignment="Center">
+                          <TextBlock Classes="TitleSmall" Classes.muted="{Binding IsEmpty}"
+                                     VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                     Text="{Binding DisplayName}" />
+                          <WrapPanel ItemSpacing="8" LineSpacing="4" IsVisible="{Binding IsOccupied}">
+                            <TextBlock Classes="Note" VerticalAlignment="Center" Text="{Binding ProgressStatusText}" />
+                            <Border Classes="M3StatusLabel" Classes.fault="{Binding IsHealthFault}" IsVisible="{Binding IsHealthWarning}">
+                              <StackPanel Orientation="Horizontal" Spacing="4">
+                                <materialIcons:MaterialIcon Classes="StatusIcon" Kind="AlertCircleOutline" Width="12" Height="12" VerticalAlignment="Center" />
+                                <TextBlock Classes="StatusText" Text="{Binding HealthStatusText}" />
+                              </StackPanel>
+                            </Border>
+                          </WrapPanel>
+                        </StackPanel>
+
+                        <Button Grid.Column="1" Classes="Icon" Width="32" Height="32" VerticalAlignment="Center"
+                                IsVisible="{Binding IsOccupied}"
+                                Command="{Binding ToggleDetailsCommand}"
+                                ToolTip.Tip="{Binding [Coop.Seat.Details], Source={x:Static loc:Loc.Instance}}">
+                          <Panel>
+                            <materialIcons:MaterialIcon Kind="ChevronDown" Width="18" Height="18" IsVisible="{Binding !IsDetailsExpanded}" />
+                            <materialIcons:MaterialIcon Kind="ChevronUp" Width="18" Height="18" IsVisible="{Binding IsDetailsExpanded}" />
+                          </Panel>
+                        </Button>
+                      </Grid>
+
+                      <Border Classes="InsetPanel" Margin="0,0,0,10" IsVisible="{Binding ShowExpandedDetails}">
+                        <StackPanel Spacing="6">
+                          <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="4">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Classes="Note" Text="{Binding [Coop.Seat.Detail.Tcp], Source={x:Static loc:Loc.Instance}}" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Classes="Mono" Text="{Binding TcpDetailText}" />
+                            <TextBlock Grid.Row="0" Grid.Column="2" Classes="Note" Text="{Binding [Coop.Seat.Detail.Udp], Source={x:Static loc:Loc.Instance}}" />
+                            <TextBlock Grid.Row="0" Grid.Column="3" Classes="Mono" Text="{Binding UdpDetailText}" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Classes="Note" Text="XUID" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Classes="Mono" TextTrimming="CharacterEllipsis" Text="{Binding XuidDetailText}" />
+                          </Grid>
+                          <Button Classes="Text Destructive" HorizontalAlignment="Left" MinHeight="30" Padding="8,2" Margin="-8,0,0,0"
+                                  IsVisible="{Binding ShowKickButton}"
+                                  Command="{Binding KickCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                              <materialIcons:MaterialIcon Kind="AccountRemoveOutline" Width="16" Height="16" VerticalAlignment="Center" />
+                              <TextBlock VerticalAlignment="Center" Text="{Binding [Coop.Action.Kick], Source={x:Static loc:Loc.Instance}}" />
+                            </StackPanel>
+                          </Button>
+                        </StackPanel>
+                      </Border>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <TextBlock Classes="Note" IsVisible="{Binding ShowJoinSquadBlockedHint}"
+                         Text="{Binding JoinSquadDisabledReason}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </motion:SmoothScrollViewer>
+</UserControl>

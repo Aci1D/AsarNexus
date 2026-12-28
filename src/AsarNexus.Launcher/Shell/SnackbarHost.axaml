@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="AsarNexus.Launcher.Shell.SnackbarHost"
+             x:DataType="vm:SnackbarViewModel"
+             HorizontalAlignment="Left"
+             VerticalAlignment="Bottom"
+             Margin="24,0,216,20">
+  <Border x:Name="PART_SnackbarSurface"
+          IsVisible="False"
+          MinWidth="260"
+          MaxWidth="420"
+          Padding="14,10"
+          CornerRadius="{StaticResource App.Shape.Medium}"
+          Background="{DynamicResource InverseSurface}"
+          BorderBrush="{DynamicResource OutlineVariant}"
+          BorderThickness="1">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+      <materialIcons:MaterialIcon Grid.Column="0"
+                                  Kind="{Binding StatusIcon}"
+                                  Width="18" Height="18"
+                                  VerticalAlignment="Center"
+                                  Foreground="{DynamicResource InversePrimary}" />
+
+      <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+        <TextBlock Text="{Binding Message}"
+                   Foreground="{DynamicResource InverseOnSurface}"
+                   FontSize="13"
+                   TextWrapping="Wrap" />
+        <TextBlock Classes="Mono"
+                   Text="{Binding RawCode}"
+                   IsVisible="{Binding HasRawCode}"
+                   FontSize="11"
+                   Foreground="{DynamicResource InversePrimary}" />
+      </StackPanel>
+
+      <Button Grid.Column="2"
+              Classes="Text"
+              MinHeight="30"
+              Padding="8,0"
+              Content="{Binding ActionLabel}"
+              Command="{Binding InvokeActionCommand}"
+              IsVisible="{Binding HasAction}"
+              Foreground="{DynamicResource InversePrimary}"
+              VerticalAlignment="Center" />
+
+      <Button Grid.Column="3"
+              Classes="Icon"
+              Width="28" Height="28" Padding="4"
+              Command="{Binding DismissCommand}"
+              Foreground="{DynamicResource InverseOnSurface}"
+              VerticalAlignment="Center">
+        <materialIcons:MaterialIcon Kind="Close" Width="16" Height="16" />
+      </Button>
+    </Grid>
+  </Border>
+</UserControl>

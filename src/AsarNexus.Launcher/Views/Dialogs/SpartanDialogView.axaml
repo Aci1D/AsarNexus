@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:loc="using:AsarNexus.Launcher.Localization"
+             x:Class="AsarNexus.Launcher.Views.Dialogs.SpartanDialogView"
+             x:DataType="vm:SpartanDialogViewModel">
+  <StackPanel Spacing="14">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <TextBlock Grid.Column="0" Classes="TitleSmall" FontWeight="Normal"
+                 Text="{Binding [Launch.Spartan.Enable], Source={x:Static loc:Loc.Instance}}"
+                 VerticalAlignment="Center" />
+      <ToggleSwitch Grid.Column="1"
+                    IsChecked="{Binding Enabled, Mode=TwoWay}"
+                    OnContent="" OffContent=""
+                    VerticalAlignment="Center" />
+    </Grid>
+
+    <CheckBox IsChecked="{Binding InGameSelection, Mode=TwoWay}"
+              IsEnabled="{Binding Enabled}"
+              Content="{Binding [Launch.Spartan.InGameSelection], Source={x:Static loc:Loc.Instance}}" />
+
+    <StackPanel Spacing="4">
+      <TextBlock Classes="Note" Text="{Binding [Launch.Spartan.Osiris], Source={x:Static loc:Loc.Instance}}" />
+      <ComboBox HorizontalAlignment="Stretch"
+                ItemsSource="{Binding OsirisOptions}"
+                SelectedIndex="{Binding SelectedOsirisIndex, Mode=TwoWay}"
+                IsEnabled="{Binding CanPickCharacters}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:SpartanCharacterOption">
+            <TextBlock Text="{Binding Label}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+    </StackPanel>
+
+    <StackPanel Spacing="4">
+      <TextBlock Classes="Note" Text="{Binding [Launch.Spartan.BlueTeam], Source={x:Static loc:Loc.Instance}}" />
+      <ComboBox HorizontalAlignment="Stretch"
+                ItemsSource="{Binding BlueTeamOptions}"
+                SelectedIndex="{Binding SelectedBlueTeamIndex, Mode=TwoWay}"
+                IsEnabled="{Binding CanPickCharacters}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:SpartanCharacterOption">
+            <TextBlock Text="{Binding Label}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+    </StackPanel>
+
+    <TextBlock Classes="Note" Text="{Binding ApplyModeHint}" />
+  </StackPanel>
+</UserControl>

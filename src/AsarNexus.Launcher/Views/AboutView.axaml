@@ -1,0 +1,115 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AsarNexus.Launcher.ViewModels"
+             xmlns:loc="using:AsarNexus.Launcher.Localization"
+             xmlns:motion="using:AsarNexus.Launcher.Motion"
+             x:Class="AsarNexus.Launcher.Views.AboutView"
+             x:DataType="vm:AboutViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.Supporting">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="LineHeight" Value="19" />
+    </Style>
+    <Style Selector="Button.InlineLink">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Padding" Value="2,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <motion:SmoothScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <Grid Margin="24,12,24,64">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MaxWidth="{StaticResource App.ContentMaxWidth}" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <StackPanel Grid.Column="0" Spacing="12" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+        <StackPanel Spacing="2">
+          <TextBlock Classes="HeadlineSmall" Text="{Binding [About.Title], Source={x:Static loc:Loc.Instance}}" />
+          <TextBlock Classes="Supporting Numeric" Text="{Binding VersionLine}" />
+        </StackPanel>
+
+        <!-- Card 1: Author, Community, Non-Commercial & Copyright Notice -->
+        <Border Classes="M3Card">
+          <StackPanel Spacing="10" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+            <WrapPanel ItemSpacing="20" LineSpacing="6">
+              <StackPanel Orientation="Horizontal" Spacing="0" VerticalAlignment="Center">
+                <TextBlock Classes="Supporting" VerticalAlignment="Center"
+                           Text="{Binding [About.AuthorLabel], Source={x:Static loc:Loc.Instance}}" />
+                <Button Classes="InlineLink" Command="{Binding OpenUrlCommand}"
+                        CommandParameter="https://space.bilibili.com/379888814"
+                        ToolTip.Tip="https://space.bilibili.com/379888814"
+                        Content="Florarn" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="0" VerticalAlignment="Center">
+                <TextBlock Classes="Supporting" VerticalAlignment="Center"
+                           Text="{Binding [About.GroupLabel], Source={x:Static loc:Loc.Instance}}" />
+                <Button Classes="InlineLink" Command="{Binding CopyGroupNumberCommand}"
+                        ToolTip.Tip="QQ 1004564784"
+                        Content="1004564784" />
+              </StackPanel>
+            </WrapPanel>
+
+            <Border Classes="M3Divider" />
+            <StackPanel Spacing="3">
+              <TextBlock Classes="TitleSmall" Text="{Binding [About.FreeTitle], Source={x:Static loc:Loc.Instance}}" />
+              <TextBlock Classes="Supporting" Text="{Binding [About.FreeBody], Source={x:Static loc:Loc.Instance}}" />
+            </StackPanel>
+
+            <StackPanel Spacing="3">
+              <TextBlock Classes="TitleSmall" Text="{Binding [About.SupportTitle], Source={x:Static loc:Loc.Instance}}" />
+              <TextBlock Classes="Supporting" Text="{Binding [About.SupportBody], Source={x:Static loc:Loc.Instance}}" />
+              <WrapPanel Margin="0" ItemSpacing="0" LineSpacing="3">
+                <TextBlock Classes="Supporting" VerticalAlignment="Center"
+                           Text="{Binding [About.AfdianLabel], Source={x:Static loc:Loc.Instance}}" />
+                <Button Classes="InlineLink" Command="{Binding OpenUrlCommand}"
+                        CommandParameter="https://ifdian.net/a/Florarn"
+                        ToolTip.Tip="https://ifdian.net/a/Florarn"
+                        Content="https://ifdian.net/a/Florarn" />
+              </WrapPanel>
+            </StackPanel>
+
+            <StackPanel Spacing="3">
+              <TextBlock Classes="TitleSmall" Text="{Binding [About.LegalTitle], Source={x:Static loc:Loc.Instance}}" />
+              <TextBlock Classes="Supporting" Text="{Binding [About.LegalBody], Source={x:Static loc:Loc.Instance}}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Card 2: Acknowledgements -->
+        <Border Classes="M3Card">
+          <StackPanel Spacing="8" motion:M3CompositionBehaviors.EnableImplicitLayout="True">
+            <TextBlock Classes="TitleMedium" Text="{Binding [About.ThanksTitle], Source={x:Static loc:Loc.Instance}}" />
+            <TextBlock Classes="Supporting" TextWrapping="Wrap"
+                       Text="{Binding [About.ThanksBody], Source={x:Static loc:Loc.Instance}}" />
+            <TextBlock Classes="Supporting" TextWrapping="Wrap" FontWeight="Medium"
+                       Foreground="{DynamicResource OnSurface}"
+                       Text="板上钉钉维内托 · LXD117 · Everett · Rhedar · Sherlock · 生锈的菜刀 · 二元步枪 · 孟笼 · 爱发电用户_2de34 · 爱发电用户AUwb · FarfromC · 爱丽丝" />
+          </StackPanel>
+        </Border>
+
+        <!-- Collapsed Open-Source Licenses Expander -->
+        <Expander HorizontalAlignment="Stretch"
+                  Header="{Binding [About.Licenses], Source={x:Static loc:Loc.Instance}}">
+          <StackPanel Spacing="8" Margin="0,8,0,0">
+            <TextBlock Classes="Supporting" TextWrapping="Wrap"
+                       Text="{Binding [About.UpstreamCredit], Source={x:Static loc:Loc.Instance}}" />
+            <ItemsControl ItemsSource="{Binding StackCredits}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:OpenSourceComponentItem">
+                  <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12" Margin="0,4">
+                    <TextBlock Grid.Column="0" Classes="Supporting" Foreground="{DynamicResource OnSurface}" VerticalAlignment="Center" Text="{Binding Name}" />
+                    <TextBlock Grid.Column="1" Classes="Mono" FontSize="11" Foreground="{DynamicResource OnSurfaceVariant}" VerticalAlignment="Center" Text="{Binding Version}" />
+                    <TextBlock Grid.Column="2" Classes="Note" VerticalAlignment="Center" Text="{Binding License}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Expander>
+      </StackPanel>
+    </Grid>
+  </motion:SmoothScrollViewer>
+</UserControl>
